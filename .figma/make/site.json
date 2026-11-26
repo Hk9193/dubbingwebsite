@@ -1,0 +1,12 @@
+{
+  "description": "Explore Digikore AI content production, feature films, microdramas, AI advertising, lip sync dubbing and localization.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Digikore AI | Content Production & Lip Sync Dubbing",
+  "language": "en"
+}
