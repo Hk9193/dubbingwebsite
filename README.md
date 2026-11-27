@@ -1,6 +1,6 @@
 # Digikore AI service website
 
-This React, JavaScript, Tailwind CSS and Vite project contains two service pages. The default URL opens Lip Sync Dubbing & Localization.
+This React, JavaScript, Tailwind CSS and Vite project opens on the studio homepage and links to both service pages.
 
 ## Run in VS Code
 
@@ -11,12 +11,13 @@ npm install
 npm run dev
 ```
 
-Use the address printed by Vite. With the default port, these links open the two pages directly.
+Use the address printed by Vite. With the default port, these links open each page directly.
 
+- [Home](http://localhost:8443/)
 - [AI Content Production](http://localhost:8443/#/ai-content-production)
 - [Lip Sync Dubbing & Localization](http://localhost:8443/#/lip-sync-dubbing-localization)
 
-The Services menu switches pages. Work and Contact jump to the relevant section of the current service. About, Blog and the consultation form use the studio’s existing external destinations.
+The shared navigation links directly to Home and both services. About, Blog and the consultation form use the studio’s existing external destinations.
 
 ## Production page
 
@@ -31,6 +32,6 @@ npm run build
 npm run preview
 ```
 
-A production build is included in the dist folder for static hosting at the domain root. To edit the production page, start with src/ProductionPage.jsx and src/production.css. The shared header and footer live in src/SiteChrome.jsx and src/chrome.css.
+Vite writes the production build to the dist folder for static hosting at the domain root. To edit the production page, start with src/ProductionPage.jsx and src/production.css. The shared header and footer live in src/SiteChrome.jsx and src/chrome.css.
 
 The supplied dubbing gallery uses one shared demo video across its original six previews. Font licenses are in src/assets/fonts.

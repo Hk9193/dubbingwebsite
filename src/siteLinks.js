@@ -1,3 +1,4 @@
+export const HOME = "#/home";
 export const PRODUCTION = "#/ai-content-production";
 export const DUBBING = "#/lip-sync-dubbing-localization";
 export const OFFICIAL_PRODUCTION = "https://digikoreai.com/ai-content-production.html";
