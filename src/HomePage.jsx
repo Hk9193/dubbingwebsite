@@ -1,6 +1,6 @@
 import { Direction } from "./SiteChrome";
 import { HOME, DUBBING, PRODUCTION } from "./siteLinks";
-import founder from "./assets/production/founder.webp";
+import threshold from "./assets/production/threshold.webp";
 import face from "./assets/ai-face-hero.png";
 import desertHero from "./assets/studio/desert-hero.mp4";
 import desertHeroPoster from "./assets/studio/desert-hero-poster.webp";
@@ -26,7 +26,7 @@ export default function HomePage() {
         <div className="home-section-heading"><p className="studio-label">Our services</p>
           <h2>Where does your story begin?</h2></div>
         <div className="home-paths">
-          <article><a href={PRODUCTION}><div className="home-poster"><img src={founder} alt="A founder at work on an early prototype, in a concept film still." loading="lazy" /></div>
+          <article><a href={PRODUCTION}><div className="home-poster"><img src={threshold} style={{ objectPosition: "right 65%" }} alt="A lone traveler stands beneath a monumental circular portal in an orange desert." loading="lazy" /></div>
             <div className="home-card-copy"><h3>AI Content Production</h3><Direction diagonal /></div>
             <p>Bring us a script, a character or the seed of a campaign. We shape it into a film, an animated world or a vertical series.</p></a></article>
           <article><a href={DUBBING}><div className="home-poster voice-poster"><img src={face} alt="Digital facial contours used to illustrate lip sync." loading="lazy" /></div>
