@@ -4,9 +4,10 @@ import { SiteHeader, SiteFooter } from "./SiteChrome";
 import demoVideo from "./assets/digikore-showcase.mp4";
 import lineFaceWatermark from "./assets/line-face-watermark.png";
 import localizationLineArt from "./assets/localization-line-art.jpg";
+import AboutPage from "./AboutPage";
 import HomePage from "./HomePage";
 import ProductionPage from "./ProductionPage";
-import { CONSULTATION, HOME, DUBBING, PRODUCTION } from "./siteLinks";
+import { CONSULTATION, ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 const showcaseVideos = [
   { title: "Narrative film", language: "English → Hindi", duration: "00:38" },
   { title: "Global campaign", language: "English → Spanish", duration: "00:24" },
@@ -159,7 +160,7 @@ export default function App() {
   const [hash, setHash] = useState(window.location.hash);
   const route = hash.split("/").slice(0, 2).join("/");
   const legacyDubbing = ["#examples", "#contact", "#about", "#services"].includes(hash);
-  const page = route === PRODUCTION ? PRODUCTION : route === DUBBING || legacyDubbing ? DUBBING : HOME;
+  const page = [PRODUCTION, DUBBING, ABOUT].includes(route) ? route : legacyDubbing ? DUBBING : HOME;
   const production = page === PRODUCTION;
   useEffect(() => {
     const update = () => setHash(window.location.hash);
@@ -187,7 +188,7 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    document.title = page === HOME ? "Digikore AI | Film Production & Localization" : production
+    document.title = page === ABOUT ? "About Us | Digikore Studios" : page === HOME ? "Digikore AI | Film Production & Localization" : production
       ? "AI Content Production | Digikore Studios"
       : "Lip Sync Dubbing & Localization | Digikore Studios";
     const frame = requestAnimationFrame(() => scrollToRoute(hash));
@@ -218,7 +219,7 @@ export default function App() {
     <>
       <SiteHeader page={page} />
       <main id="top">
-        {page === HOME ? <HomePage /> : production ? (
+        {page === HOME ? <HomePage /> : page === ABOUT ? <AboutPage /> : production ? (
           <ProductionPage />
         ) : (
           <>

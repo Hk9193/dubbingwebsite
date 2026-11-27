@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import logo from "./assets/digikore-studios-logo.webp";
-import { CONSULTATION, HOME, DUBBING, PRODUCTION } from "./siteLinks";
+import { CONSULTATION, ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import "./chrome.css";
 export function Direction({ diagonal = false }) {
   return (
@@ -83,7 +83,7 @@ export function SiteHeader({ page }) {
           className={"studio-nav" + (menuOpen ? " is-open" : "")}
           aria-label="Main navigation"
         >
-          {[{ href: HOME, name: "Home" }, { href: "https://digikoreai.com/about-us.html", name: "About Us" }, ...services].map(link => (
+          {[{ href: HOME, name: "Home" }, { href: ABOUT, name: "About Us" }, ...services].map(link => (
             <a key={link.href} href={link.href} aria-current={link.href === page ? "page" : undefined}>{link.name}</a>
           ))}
           <a className="studio-book" href={CONSULTATION} target="_blank" rel="noopener noreferrer">
@@ -130,7 +130,7 @@ export function SiteFooter({ page }) {
           </div>
           <div>
             <h3 className="studio-label">Studio</h3>
-            <a href="https://digikoreai.com/about-us.html">About Digikore</a>
+            <a href={ABOUT}>About Digikore</a>
             <a href="https://digikoreai.com/blog/index.html">Blog</a>
           </div>
           <div>
