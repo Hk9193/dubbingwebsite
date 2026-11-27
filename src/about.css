@@ -1,15 +1,20 @@
-.about-opening { background:#0b131e; color:#f8f4ec; padding:clamp(138px,15vw,220px) 0 clamp(56px,7vw,110px); }
+.about-opening { background:var(--ink); color:var(--ivory); padding:clamp(138px,15vw,220px) 0 clamp(56px,7vw,110px); }
 .about-intro { display:grid; grid-template-columns:1fr .86fr; align-items:end; gap:clamp(32px,6vw,96px); }
-.about-intro h1 { margin:23px 0 0; font-size:clamp(76px,9vw,138px); font-weight:450; line-height:1.02; letter-spacing:-.065em; }
-.about-intro h1 em { color:#ffd5aa; }
-.about-intro > p { margin:0 0 6px; max-width:43ch; font-size:clamp(18px,1.7vw,26px); line-height:1.54; color:#e3dfd6; }
-.about-team { padding:clamp(58px,7vw,108px) 0; color:#24231e; background:#eeeae0; }
-.about-team h2 { margin:0 0 34px; font-size:clamp(44px,5.2vw,84px); font-weight:450; line-height:1.1; letter-spacing:-.06em; }
+.about-intro h1 { margin:23px 0 0; font-size:clamp(76px,9vw,138px); font-weight:300; line-height:1.02; letter-spacing:-.065em; }
+.about-intro h1 em { color:var(--ivory); }
+.about-intro > p { margin:0 0 6px; max-width:43ch; font-size:clamp(18px,1.7vw,26px); line-height:1.54; color:var(--muted); }
+.about-team { padding:clamp(58px,7vw,108px) 0; color:var(--ivory); background:var(--ink); }
+.about-team h2 { margin:0 0 34px; font-size:clamp(44px,5.2vw,84px); font-weight:300; line-height:1.1; letter-spacing:-.06em; }
 .team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(32px,4vw,64px) clamp(20px,2.8vw,44px); }
-.team-grid article { border-top:1px solid #bcb7ac; padding-top:12px; }
-.team-grid img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:#e1dcd0; }
-.team-role { margin:19px 0 5px; color:#82401f; }
+.team-grid article { border-top:1px solid var(--line); padding-top:12px; }
+.team-grid img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--night); }
+.team-role { margin:19px 0 5px; color:var(--orange); }
 .team-grid h3 { margin:0; font-size:clamp(25px,2.2vw,36px); font-weight:550; line-height:1.15; letter-spacing:-.045em; }
-.team-bio { margin:12px 0 0; color:#514d45; font-size:15px; line-height:1.65; }
+.team-bio { margin:12px 0 0; color:var(--muted); font-size:15px; line-height:1.65; }
 @media(max-width:850px) { .team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:640px) { .about-intro,.team-grid { grid-template-columns:1fr; } .about-intro { gap:20px; } }
+
+.about-page { font-family: "Manrope", sans-serif; }
+.about-page em { font-family: "Playfair Display", serif; }
+.about-page .studio-label { font-family: "DM Mono", monospace; }
+.team-initials { display:grid; place-items:center; aspect-ratio:3/2; background:var(--night); color:var(--muted); font-size:3rem; }

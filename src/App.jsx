@@ -13,11 +13,11 @@ const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
 const dubbingHero = dubbingAsset("hero.webp");
 const showcaseVideos = [
   { title: "Horror", clip: "horror", language: "English → Hindi", duration: "00:38" },
-  { title: "Global campaign", clip: "global-campaign", language: "English → Spanish", duration: "00:24" },
+  { title: "3D Animate", clip: "brand-story", language: "English → French" },
   { title: "Character dialogue", language: "English → Japanese", duration: "00:31" },
   { title: "Brand story", clip: "brand-story", language: "English → French", duration: "00:42" },
   { title: "Social series", language: "English → Bengali", duration: "00:18" },
-  { title: "Documentary", clip: "documentary", language: "English → Arabic", duration: "00:47" },
+  { title: "Documentary", clip: "horror", language: "English → Hindi" },
 ];
 function ArrowIcon() {
   return (

@@ -4,7 +4,7 @@ import emilio from "./assets/studio/emilio-hernandez.webp";
 import mohit from "./assets/studio/mohit-salunke.webp";
 import satyajeet from "./assets/studio/satyajeet-kumar.webp";
 import parag from "./assets/studio/parag-patil.webp";
-import nitin from "./assets/studio/nitin-bhartia.webp";
+const portraits = import.meta.glob("./assets/studio/vedant-shimpi*.png", { eager: true, import: "default", query: "?url" });
 import "./about.css";
 
 const leadership = [
@@ -14,7 +14,7 @@ const leadership = [
   { name: "Mohit Salunke", role: "Head of Production", photo: mohit, bio: "Mohit coordinates artists, production crews and clients, drawing on VFX work across more than 100 films and series." },
   { name: "Satyajeet Kumar", role: "Executive Producer", photo: satyajeet, bio: "Satyajeet develops international partnerships and original properties, with more than 25 years in animation and visual effects." },
   { name: "Parag Patil", role: "Head of Tech", photo: parag, bio: "Parag designs the systems behind CG and post-production, connecting studio workflows with global IT operations." },
-  { name: "Nitin Bhartia", role: "Vice President, Digital Marketing", photo: nitin, bio: "Nitin leads digital campaigns for businesses and consumer brands, with a focus on audience growth and lead generation." },
+  { name: "Vedant Shimpi", role: "Head of AI & Localization", photo: portraits["./assets/studio/vedant-shimpi.png"], bio: "Vedant leads AI development, engineering and localization at Digikore Studios Ltd. His team combines cinematic storytelling with lip-sync technology to bring performances to new languages while preserving the artist’s intent." },
 ];
 
 export default function AboutPage() {
@@ -30,7 +30,7 @@ export default function AboutPage() {
       <div className="studio-width">
         <h2 id="team-title">Studio <em>leadership.</em></h2>
         <div className="team-grid">{leadership.map(person => <article key={person.name}>
-          <img src={person.photo} alt={person.name} width="480" height="320" loading="lazy" />
+          {person.photo ? <img src={person.photo} alt={person.name} width="480" height="320" loading="lazy" /> : <div className="team-initials" aria-hidden="true">VS</div>}
           <p className="studio-label team-role">{person.role}</p><h3>{person.name}</h3><p className="team-bio">{person.bio}</p>
         </article>)}</div>
       </div>

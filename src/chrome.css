@@ -56,7 +56,7 @@
 .direction-icon { width: 18px; height: 18px; flex: none; }
 .studio-menu-toggle { @apply hidden; }
 .studio-label { font: 500 11px/1.5 'DM Mono', monospace; letter-spacing: .12em; @apply uppercase; margin: 0; }
-.studio-footer { color: #f5f3ed; background: var(--ink); border-top: 5px solid #fb5b27; }
+.studio-footer { color: #f5f3ed; background: var(--ink); }
 .credits-intro { @apply flex items-end justify-between; gap: 32px; padding: clamp(54px, 7vw, 105px) 0 48px; border-bottom: 1px solid #ffffff26; }
 .credits-intro h2 { margin: 12px 0 0; font-size: clamp(48px, 6.3vw, 94px); line-height: 1.12; letter-spacing: -.065em; font-weight: 450; }
 .credits-intro em { color: #ff9168; font-weight: 450; }
