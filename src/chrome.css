@@ -9,8 +9,9 @@
   z-index: 30;
   inset: 0 0 auto;
   color: #fff;
-  background: linear-gradient(102deg,#0c111e,#081426 82%,#0a2443);
-  border-block: 1px solid #202a3a;
+  background: linear-gradient(180deg, rgba(3, 3, 3, 0.58), rgba(3, 3, 3, 0));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
 }
 .studio-header-inner {
   @apply relative;
@@ -24,13 +25,27 @@
 .studio-wordmark img { @apply w-full; height: auto; @apply block; }
 .studio-nav { display: flex; align-items: center; gap: 4px; }
 .studio-nav > a:not(.studio-book) {
-  color: #c6bcbb; font-size: 14px; line-height: 18px; font-weight: 800;
-  padding: 7px 11px; border: 1px solid transparent; border-radius: 24px;
+  position: relative;
+  color: rgba(255, 255, 255, 0.68); font-size: 14px; line-height: 18px; font-weight: 700;
+  padding: 10px 11px; border: 1px solid transparent;
 }
-.studio-nav > a:not(.studio-book):hover { color: #fff; background: #ffffff0a; }
+.studio-nav > a:not(.studio-book)::after {
+  content: "";
+  position: absolute;
+  right: 11px;
+  bottom: 3px;
+  left: 11px;
+  height: 1px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+.studio-nav > a:not(.studio-book):hover { color: #fff; }
+.studio-nav > a:not(.studio-book):hover::after,
+.studio-nav > a[aria-current="page"]::after { transform: scaleX(1); }
 .studio-nav > a[aria-current="page"] {
-  color: #fff; background: #263b29; border-color: #497c37;
-  box-shadow: 0 0 16px #83d44626;
+  color: #fff;
 }
 .studio-book {
   @apply inline-flex justify-between items-center; gap: 23px;
@@ -60,7 +75,7 @@
   .studio-menu-toggle span { width: 23px; height: 2px; background: #fff; }
   .studio-menu-toggle[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg); }
   .studio-menu-toggle[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .studio-nav { @apply hidden absolute; top: 100%; inset-inline: 0; padding: 12px 20px 20px; max-height: calc(100dvh - 80px); overflow-y: auto; @apply flex-col; gap: 0; align-items: stretch; background: #0b1628; border: 1px solid #283448; }
+  .studio-nav { @apply hidden absolute; top: 100%; inset-inline: 0; padding: 12px 20px 20px; max-height: calc(100dvh - 80px); overflow-y: auto; @apply flex-col; gap: 0; align-items: stretch; background: rgba(7, 9, 16, 0.96); border: 1px solid rgba(255,255,255,.12); }
   .studio-nav.is-open { @apply flex; }
   .studio-nav > a:not(.studio-book) { text-align: left; margin: 3px 0; padding: 11px 14px; }
   .studio-book { margin: 9px 0 0; }

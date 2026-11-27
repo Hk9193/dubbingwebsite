@@ -3,7 +3,7 @@
 .film-hero {
   @apply relative isolate flex items-center;
   min-height: clamp(680px, 88svh, 910px); padding-block: 165px 125px;
-  background: #27211b;
+  background: #0b0d14;
 }
 .film-hero-image, .film-hero::after {
   @apply absolute inset-0 w-full h-full pointer-events-none;
@@ -11,7 +11,7 @@
 .film-hero-image { @apply object-cover; object-position: 62% 52%; z-index: -2; }
 .film-hero::after {
   content: ''; z-index: -1;
-  background: linear-gradient(180deg, #100c0be6 0%, #15100c24 23%, transparent 55%, #0d0b09db 100%), linear-gradient(90deg,#100e0beb 0%,#16120e99 32%,transparent 64%);
+  background: linear-gradient(180deg, #080a10e6 0%, #0e122424 23%, transparent 55%, #07080ddb 100%), linear-gradient(90deg,#080a10eb 0%,#10162a99 32%,transparent 64%);
 }
 .hero-eyeline { @apply flex items-center; gap: 12px; color: #f2e8da; }
 .hero-eyeline > span { width: 24px; height: 2px; background: #ff6c36; }
@@ -85,7 +85,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 @media (max-width: 600px) {
   .film-hero { min-height: 690px; min-height: max(680px, 91svh); @apply items-end; padding: 246px 0 91px; }
   .film-hero-image { height: 67%; object-position: 78% 50%; }
-  .film-hero::after { background: linear-gradient(180deg,#100c0b83,transparent 18%,#17120e11 33%,#17120ebd 49%,#17120e 66%); }
+  .film-hero::after { background: linear-gradient(180deg,#080a1083,transparent 18%,#10162a11 33%,#0b0e1abd 49%,#0b0d14 66%); }
   .hero-eyeline { gap: 9px; font-size: 10px; }
   .film-intro { font-size: 15px; line-height: 1.6; max-width: 37ch; }
   .film-work-link { margin-top: 22px; }
