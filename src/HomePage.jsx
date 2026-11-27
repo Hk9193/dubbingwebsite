@@ -7,9 +7,11 @@ import product from "./assets/production/advertising.webp";
 import founder from "./assets/production/founder.webp";
 import face from "./assets/ai-face-hero.png";
 import desertHero from "./assets/studio/desert-hero.mp4";
+import desertHeroPoster from "./assets/studio/desert-hero-poster.webp";
 import "./home.css";
 
-const stills = [
+const heroChoices = [
+  { label: "Desert walk", image: desertHeroPoster, alt: "Three men walking across a desert at dusk.", type: "video" },
   { label: "Microdrama", image: drama, alt: "A woman looks back on a rain-soaked city street.", section: "microdramas" },
   { label: "CG adventure", image: landscape, alt: "A lone traveller crosses a bridge over a forest canyon.", section: "adventure" },
   { label: "Brand film", image: product, alt: "A fluted amber bottle stands in geometric shafts of light.", section: "advertising" },
@@ -17,16 +19,15 @@ const stills = [
 
 export default function HomePage() {
   const [selected, setSelected] = useState(0);
-  const [showIntroVideo, setShowIntroVideo] = useState(true);
-  const still = stills[selected];
+  const choice = heroChoices[selected];
   return <div className="studio-home">
     <section className="home-opening" aria-labelledby="home-title">
-      {showIntroVideo ? (
-        <video className="home-backdrop home-intro-video" autoPlay loop muted playsInline preload="auto" poster={still.image} aria-hidden="true">
+      {choice.type === "video" ? (
+        <video className="home-backdrop home-intro-video" autoPlay loop muted playsInline preload="auto" poster={choice.image} aria-hidden="true">
           <source src={desertHero} type="video/mp4" />
         </video>
       ) : (
-        <img className="home-backdrop home-still-backdrop" src={still.image} alt={still.alt} fetchPriority="high" />
+        <img className="home-backdrop home-still-backdrop" src={choice.image} alt={choice.alt} fetchPriority="high" />
       )}
       <div className="studio-width home-opening-inner">
         <div className="home-headline">
@@ -36,10 +37,10 @@ export default function HomePage() {
           <a className="home-primary" href={HOME + "/services"}>Explore our services <Direction /></a>
         </div>
         <div className="home-reel">
-          <p className="home-caption" aria-live="polite"><span>Concept still</span><a href={PRODUCTION + "/" + still.section}>{still.label} <Direction diagonal /></a></p>
-          <div className="home-frames" role="group" aria-label="Select a concept still">
-            {stills.map((item, index) => <button type="button" key={item.label} aria-pressed={index === selected}
-              aria-label={"Show " + item.label + " still"} onClick={() => { setSelected(index); setShowIntroVideo(false); }}>
+          <p className="home-caption" aria-live="polite"><span>{choice.type === "video" ? "Hero film" : "Concept still"}</span>{choice.type === "video" ? <span className="home-caption-title">{choice.label}</span> : <a href={PRODUCTION + "/" + choice.section}>{choice.label} <Direction diagonal /></a>}</p>
+          <div className="home-frames" role="group" aria-label="Select a hero still or video">
+            {heroChoices.map((item, index) => <button type="button" key={item.label} aria-pressed={index === selected}
+              aria-label={"Show " + item.label + (item.type === "video" ? " video" : " still")} onClick={() => setSelected(index)}>
               <img src={item.image} alt="" width="96" height="56" />
             </button>)}
           </div>

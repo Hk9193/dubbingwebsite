@@ -15,6 +15,7 @@
 .home-caption { display:grid; gap:4px; margin:0; }
 .home-caption span { font:400 10px/1.5 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.12em; color:#c1beb7; }
 .home-caption a { display:flex; align-items:center; gap:9px; font-size:17px; font-weight:650; }
+.home-caption-title { display:flex; align-items:center; gap:9px; font-size:17px; font-weight:650; }
 .home-caption svg { width:14px; }
 .home-frames { display:flex; gap:9px; }
 .home-frames button { padding:3px; background:#101520; border:1px solid #667080; cursor:pointer; transition: border-color .25s, transform .25s; }
