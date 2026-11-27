@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import logo from "./assets/digikore-studios-logo.webp";
-import { CONSULTATION, DUBBING, PRODUCTION } from "./siteLinks";
+import { CONSULTATION, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import "./chrome.css";
 export function Direction({ diagonal = false }) {
   return (
@@ -13,27 +13,22 @@ const services = [
   { href: PRODUCTION, name: "AI Content Production" },
   { href: DUBBING, name: "Lip Sync Dubbing & Localization" },
 ];
-function Wordmark({ href }) {
+function Wordmark() {
   return (
-    <a className="studio-wordmark" href={href} aria-label="Digikore Studios, top of this page">
+    <a className="studio-wordmark" href={HOME} aria-label="Digikore Studios home">
       <img src={logo} alt="Digikore Studios Ltd" width="987" height="379" />
     </a>
   );
 }
-export function SiteHeader({ production }) {
+export function SiteHeader({ page }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);
-  const servicesToggle = useRef(null);
-  const serviceGroup = useRef(null);
-  const root = production ? PRODUCTION : DUBBING;
   function closeMenus() {
     setMenuOpen(false);
-    setServicesOpen(false);
   }
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 820px)");
+    const media = window.matchMedia("(max-width: 1020px)");
     media.addEventListener("change", closeMenus);
     window.addEventListener("hashchange", closeMenus);
     return () => {
@@ -42,20 +37,14 @@ export function SiteHeader({ production }) {
     };
   }, []);
   useEffect(() => {
-    if (!menuOpen && !servicesOpen) return;
+    if (!menuOpen) return;
     const outside = (event) => {
       if (!header.current?.contains(event.target)) closeMenus();
-      else if (!serviceGroup.current?.contains(event.target)) setServicesOpen(false);
     };
     const escape = (event) => {
       if (event.key !== "Escape") return;
-      if (servicesOpen) {
-        setServicesOpen(false);
-        servicesToggle.current?.focus();
-      } else {
-        closeMenus();
-        toggle.current?.focus();
-      }
+      closeMenus();
+      toggle.current?.focus();
     };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
@@ -63,7 +52,7 @@ export function SiteHeader({ production }) {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, [menuOpen, servicesOpen]);
+  }, [menuOpen]);
   return (
     <header
       className="studio-header"
@@ -76,7 +65,7 @@ export function SiteHeader({ production }) {
       }}
     >
       <div className="studio-header-inner studio-width">
-        <Wordmark href={root} />
+        <Wordmark />
         <button
           className="studio-menu-toggle"
           type="button"
@@ -84,10 +73,7 @@ export function SiteHeader({ production }) {
           aria-expanded={menuOpen}
           aria-controls="studio-navigation"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          onClick={() => {
-            setMenuOpen(!menuOpen);
-            setServicesOpen(false);
-          }}
+          onClick={() => setMenuOpen(!menuOpen)}
         >
           <span />
           <span />
@@ -97,37 +83,9 @@ export function SiteHeader({ production }) {
           className={"studio-nav" + (menuOpen ? " is-open" : "")}
           aria-label="Main navigation"
         >
-          <a href="https://digikoreai.com/about-us.html">About</a>
-          <div
-            className="studio-services"
-            ref={serviceGroup}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
-            }}
-          >
-            <button
-              ref={servicesToggle}
-              type="button"
-              aria-expanded={servicesOpen}
-              aria-controls="service-options"
-              onClick={() => setServicesOpen(!servicesOpen)}
-            >
-              Services
-            </button>
-            <div className="studio-options" id="service-options" hidden={!servicesOpen}>
-              {services.map((service) => (
-                <a
-                  key={service.href}
-                  href={service.href}
-                  aria-current={service.href === root ? "page" : undefined}
-                >
-                  {service.name}
-                </a>
-              ))}
-            </div>
-          </div>
-          <a href={root + (production ? "/work" : "/examples")}>Work</a>
-          <a href={root + "/contact"}>Contact</a>
+          {[{ href: HOME, name: "Home" }, { href: "https://digikoreai.com/about-us.html", name: "About Us" }, ...services].map(link => (
+            <a key={link.href} href={link.href} aria-current={link.href === page ? "page" : undefined}>{link.name}</a>
+          ))}
           <a className="studio-book" href={CONSULTATION} target="_blank" rel="noopener noreferrer">
             Book a consultation <Direction />
           </a>
@@ -136,16 +94,16 @@ export function SiteHeader({ production }) {
     </header>
   );
 }
-export function SiteFooter({ production }) {
-  const root = production ? PRODUCTION : DUBBING;
+export function SiteFooter({ page }) {
+  const root = page;
   return (
-    <footer className="studio-footer" id={production ? "contact" : undefined}>
+    <footer className="studio-footer" id={page !== DUBBING ? "contact" : undefined}>
       <div className="studio-width">
         <div className="credits-intro">
           <div>
             <p className="studio-label">Project enquiries</p>
             <h2>
-              Let’s make <em>{production ? "a film." : "it travel."}</em>
+              Let’s make <em>{page === DUBBING ? "it travel." : page === PRODUCTION ? "a film." : "your next story."}</em>
             </h2>
           </div>
           <a
@@ -159,7 +117,7 @@ export function SiteFooter({ production }) {
         </div>
         <div className="credits-grid">
           <div className="credits-brand">
-            <Wordmark href={root} />
+            <Wordmark />
             <a href="mailto:info@digikore.com">info@digikore.com</a>
           </div>
           <div>

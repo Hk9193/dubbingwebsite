@@ -4,8 +4,9 @@ import { SiteHeader, SiteFooter } from "./SiteChrome";
 import demoVideo from "./assets/digikore-showcase.mp4";
 import lineFaceWatermark from "./assets/line-face-watermark.png";
 import localizationLineArt from "./assets/localization-line-art.jpg";
+import HomePage from "./HomePage";
 import ProductionPage from "./ProductionPage";
-import { CONSULTATION, PRODUCTION } from "./siteLinks";
+import { CONSULTATION, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 const showcaseVideos = [
   { title: "Narrative film", language: "English → Hindi", duration: "00:38" },
   { title: "Global campaign", language: "English → Spanish", duration: "00:24" },
@@ -156,7 +157,10 @@ function scrollToRoute(hash) {
 }
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);
-  const production = hash.startsWith(PRODUCTION);
+  const route = hash.split("/").slice(0, 2).join("/");
+  const legacyDubbing = ["#examples", "#contact", "#about", "#services"].includes(hash);
+  const page = route === PRODUCTION ? PRODUCTION : route === DUBBING || legacyDubbing ? DUBBING : HOME;
+  const production = page === PRODUCTION;
   useEffect(() => {
     const update = () => setHash(window.location.hash);
     const revisit = (event) => {
@@ -183,7 +187,7 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    document.title = production
+    document.title = page === HOME ? "Digikore AI | Film Production & Localization" : production
       ? "AI Content Production | Digikore Studios"
       : "Lip Sync Dubbing & Localization | Digikore Studios";
     const frame = requestAnimationFrame(() => scrollToRoute(hash));
@@ -209,12 +213,12 @@ export default function App() {
       cancelAnimationFrame(frame);
       cancelScroll();
     };
-  }, [hash, production]);
+  }, [hash, page, production]);
   return (
     <>
-      <SiteHeader production={production} />
+      <SiteHeader page={page} />
       <main id="top">
-        {production ? (
+        {page === HOME ? <HomePage /> : production ? (
           <ProductionPage />
         ) : (
           <>
@@ -237,7 +241,7 @@ export default function App() {
                   AI-powered lip sync dubbing that makes every performance feel native.
                 </p>
                 <div className="hero-actions">
-                  <a className="button-primary" href="#examples">
+                  <a className="button-primary" href={DUBBING + "/examples"}>
                     Explore what we’re building <ArrowIcon />
                   </a>
                   <div className="hero-stat">
@@ -340,7 +344,7 @@ export default function App() {
               </div>
               <div className="showcase-footer">
                 <span>MORE WORK ADDED REGULARLY</span>
-                <a href="#contact">
+                <a href={DUBBING + "/contact"}>
                   Start your project <ArrowIcon />
                 </a>
               </div>
@@ -371,7 +375,7 @@ export default function App() {
           </>
         )}
       </main>
-      <SiteFooter production={production} />
+      <SiteFooter page={page} />
     </>
   );
 }
