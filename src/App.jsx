@@ -8,13 +8,16 @@ import AboutPage from "./AboutPage";
 import HomePage from "./HomePage";
 import ProductionPage from "./ProductionPage";
 import { CONSULTATION, ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
+const media = import.meta.glob("./assets/dubbing/*.{mp4,webp}", { eager: true, import: "default", query: "?url" });
+const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
+const dubbingHero = dubbingAsset("hero.webp");
 const showcaseVideos = [
-  { title: "Narrative film", language: "English → Hindi", duration: "00:38" },
-  { title: "Global campaign", language: "English → Spanish", duration: "00:24" },
+  { title: "Horror", clip: "horror", language: "English → Hindi", duration: "00:38" },
+  { title: "Global campaign", clip: "global-campaign", language: "English → Spanish", duration: "00:24" },
   { title: "Character dialogue", language: "English → Japanese", duration: "00:31" },
-  { title: "Brand story", language: "English → French", duration: "00:42" },
+  { title: "Brand story", clip: "brand-story", language: "English → French", duration: "00:42" },
   { title: "Social series", language: "English → Bengali", duration: "00:18" },
-  { title: "Documentary", language: "English → Arabic", duration: "00:47" },
+  { title: "Documentary", clip: "documentary", language: "English → Arabic", duration: "00:47" },
 ];
 function ArrowIcon() {
   return (
@@ -37,7 +40,7 @@ function PlayIcon() {
     </svg>
   );
 }
-function VideoTile({ index, title, language }) {
+function VideoTile({ index, title, language, clip }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const playVideo = () => {
@@ -52,10 +55,10 @@ function VideoTile({ index, title, language }) {
           playsInline
           controls={playing}
           preload="none"
-          poster={heroFace}
+          poster={(clip && dubbingAsset(`${clip}.webp`)) || heroFace}
           aria-label={`${title} lip-sync dubbing showcase`}
         >
-          <source src={demoVideo} type="video/mp4" />
+          <source src={(clip && dubbingAsset(`${clip}.mp4`)) || demoVideo} type="video/mp4" />
         </video>
         {!playing && (
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/20" />
@@ -224,7 +227,7 @@ export default function App() {
         ) : (
           <>
             <section className="hero">
-              <img className="hero-face" src={heroFace} alt="" />
+              <img className="hero-face" style={dubbingHero ? { width: "100%", height: "100%", right: 0, top: 0, objectPosition: "78% center" } : undefined} src={dubbingHero || heroFace} alt="" />
               <div className="hero-grain" />
               <div className="hero-orbit hero-orbit-one" />
               <div className="hero-orbit hero-orbit-two" />
