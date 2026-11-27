@@ -17,12 +17,17 @@ const stills = [
 
 export default function HomePage() {
   const [selected, setSelected] = useState(0);
+  const [showIntroVideo, setShowIntroVideo] = useState(true);
   const still = stills[selected];
   return <div className="studio-home">
     <section className="home-opening" aria-labelledby="home-title">
-      <video className="home-backdrop" autoPlay loop muted playsInline preload="auto" poster={still.image} aria-hidden="true">
-        <source src={desertHero} type="video/mp4" />
-      </video>
+      {showIntroVideo ? (
+        <video className="home-backdrop home-intro-video" autoPlay loop muted playsInline preload="auto" poster={still.image} aria-hidden="true">
+          <source src={desertHero} type="video/mp4" />
+        </video>
+      ) : (
+        <img className="home-backdrop home-still-backdrop" src={still.image} alt={still.alt} fetchPriority="high" />
+      )}
       <div className="studio-width home-opening-inner">
         <div className="home-headline">
           <p className="studio-label home-byline">Digikore AI Film Studio</p>
@@ -34,7 +39,7 @@ export default function HomePage() {
           <p className="home-caption" aria-live="polite"><span>Concept still</span><a href={PRODUCTION + "/" + still.section}>{still.label} <Direction diagonal /></a></p>
           <div className="home-frames" role="group" aria-label="Select a concept still">
             {stills.map((item, index) => <button type="button" key={item.label} aria-pressed={index === selected}
-              aria-label={"Show " + item.label + " still"} onClick={() => setSelected(index)}>
+              aria-label={"Show " + item.label + " still"} onClick={() => { setSelected(index); setShowIntroVideo(false); }}>
               <img src={item.image} alt="" width="96" height="56" />
             </button>)}
           </div>
