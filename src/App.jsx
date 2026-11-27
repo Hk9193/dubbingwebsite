@@ -6,7 +6,8 @@ import lineFaceWatermark from "./assets/line-face-watermark.png";
 import localizationLineArt from "./assets/localization-line-art.jpg";
 import HomePage from "./HomePage";
 import ProductionPage from "./ProductionPage";
-import { CONSULTATION, HOME, DUBBING, PRODUCTION } from "./siteLinks";
+import AboutPage from "./AboutPage";
+import { ABOUT, CONSULTATION, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 const showcaseVideos = [
   { title: "Narrative film", language: "English → Hindi", duration: "00:38" },
   { title: "Global campaign", language: "English → Spanish", duration: "00:24" },
@@ -159,7 +160,14 @@ export default function App() {
   const [hash, setHash] = useState(window.location.hash);
   const route = hash.split("/").slice(0, 2).join("/");
   const legacyDubbing = ["#examples", "#contact", "#about", "#services"].includes(hash);
-  const page = route === PRODUCTION ? PRODUCTION : route === DUBBING || legacyDubbing ? DUBBING : HOME;
+  const page =
+    route === ABOUT
+      ? ABOUT
+      : route === PRODUCTION
+        ? PRODUCTION
+        : route === DUBBING || legacyDubbing
+          ? DUBBING
+          : HOME;
   const production = page === PRODUCTION;
   useEffect(() => {
     const update = () => setHash(window.location.hash);
@@ -187,9 +195,14 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    document.title = page === HOME ? "Digikore AI | Film Production & Localization" : production
-      ? "AI Content Production | Digikore Studios"
-      : "Lip Sync Dubbing & Localization | Digikore Studios";
+    document.title =
+      page === ABOUT
+        ? "About Digikore AI | Film Production & Localization"
+        : page === HOME
+          ? "Digikore AI | Film Production & Localization"
+          : production
+            ? "AI Content Production | Digikore Studios"
+            : "Lip Sync Dubbing & Localization | Digikore Studios";
     const frame = requestAnimationFrame(() => scrollToRoute(hash));
     if (hash !== PRODUCTION) return () => cancelAnimationFrame(frame);
 
@@ -218,7 +231,11 @@ export default function App() {
     <>
       <SiteHeader page={page} />
       <main id="top">
-        {page === HOME ? <HomePage /> : production ? (
+        {page === HOME ? (
+          <HomePage />
+        ) : page === ABOUT ? (
+          <AboutPage />
+        ) : production ? (
           <ProductionPage />
         ) : (
           <>

@@ -1,51 +1,192 @@
-.studio-home { color:#f8f4ec; background:#080a10; }
-.home-opening { position:relative; isolation:isolate; background:#080b13; }
-.home-backdrop { position:absolute; inset:0 0 0 auto; width:78%; height:100%; object-fit:cover; object-position:55% 40%; z-index:-2; }
-.home-opening::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at 80% 20%,rgba(102,126,255,.16),transparent 30%),linear-gradient(90deg,#080b13 2%,#080b13f0 22%,#080b1370 49%,transparent 72%),linear-gradient(0deg,#080a10 1%,transparent 38%); }
-.home-opening-inner { min-height:clamp(660px,92svh,930px); padding-block:clamp(150px,18vh,215px) 28px; display:flex; flex-direction:column; justify-content:space-between; gap:44px; }
-.home-headline { max-width:560px; }
-.home-byline { color:#f0ddc4; display:flex; align-items:center; gap:12px; }
-.home-byline::before { content:""; width:28px; height:2px; background:#ff6935; }
-.home-headline h1 { font-size:clamp(78px,8.9vw,144px); font-weight:450; line-height:.94; letter-spacing:-.065em; margin:23px 0 27px; }
-.home-headline h1 em { display:inline-block; color:#ffd5aa; font-weight:450; line-height:1.03; }
-.home-lead { font-size:clamp(16px,1.3vw,20px); line-height:1.6; max-width:38ch; margin:0; color:#e3dfd6; }
-.home-primary { display:inline-flex; align-items:center; gap:26px; margin-top:28px; padding:14px 20px; background:#ff6c37; color:#171412; font-weight:750; font-size:14px; }
-.home-primary:hover { background:#ff9366; }
-.home-reel { border-top:1px solid #ffffff45; display:flex; align-items:center; justify-content:space-between; gap:18px; padding-top:15px; }
-.home-caption { display:grid; gap:4px; margin:0; }
-.home-caption span { font:400 10px/1.5 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.12em; color:#c1beb7; }
-.home-caption a { display:flex; align-items:center; gap:9px; font-size:17px; font-weight:650; }
-.home-caption svg { width:14px; }
-.home-frames { display:flex; gap:9px; }
-.home-frames button { padding:3px; background:#101520; border:1px solid #667080; cursor:pointer; transition: border-color .25s, transform .25s; }
-.home-frames button[aria-pressed=true] { border-color:#ff9258; box-shadow:inset 0 0 0 1px #ff9258; }
-.home-frames button:hover { border-color:#fff; transform:translateY(-3px); }
-.home-frames img { width:80px; height:44px; object-fit:cover; display:block; }
-.home-services { padding:clamp(64px,7.5vw,116px) 0; color:#24231e; background:#f0ece4; }
-.home-section-heading { margin-bottom:36px; }
-.home-section-heading .studio-label { color:#6b4b36; }
-.home-section-heading h2 { font-size:clamp(46px,5.2vw,84px); line-height:1.11; font-weight:450; letter-spacing:-.06em; margin:12px 0 0; }
-.home-paths { display:grid; grid-template-columns:1.12fr 1fr; gap:clamp(24px,3.5vw,64px); }
-.home-paths article { min-width:0; }
-.home-paths a { display:block; }
-.home-poster { height:clamp(210px,24vw,380px); overflow:hidden; background:#1e2529; }
-.home-poster img { width:100%; height:100%; object-fit:cover; display:block; }
-.voice-poster img { object-position:50% 40%; }
-.home-card-copy { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:18px; }
-.home-card-copy h3 { margin:0; font-size:clamp(23px,2.3vw,39px); line-height:1.16; font-weight:550; letter-spacing:-.05em; }
-.home-card-copy svg { width:25px; height:25px; }
-.home-paths p { max-width:53ch; margin:12px 0 0; line-height:1.65; color:#514d45; }
-.home-paths a:hover h3,.home-caption a:hover { text-decoration:underline; text-underline-offset:5px; }
-@media(max-width:700px) {
- .home-opening-inner { min-height:760px; padding-block:310px 22px; gap:29px; }
- .home-backdrop { width:100%; height:55%; top:65px; object-position:center 28%; }
- .home-opening::before { background:radial-gradient(circle at 78% 15%,rgba(102,126,255,.18),transparent 38%),linear-gradient(0deg,#080b13 36%,#080b13f0 44%,#080b13a3 56%,transparent 75%); }
- .home-headline h1 { font-size:clamp(68px,15vw,93px); margin:14px 0; }
- .home-lead { font-size:15px; }
- .home-frames { gap:5px; }
- .home-frames img { width:clamp(38px,10vw,59px); height:31px; }
- .home-reel { gap:8px; }
- .home-paths { grid-template-columns:1fr; gap:40px; }
- .home-poster { height:auto; aspect-ratio:1.8; }
- .home-section-heading h2 { max-width:12ch; }
+.studio-home {
+  color: #f8f4ec;
+  background: #080a10;
+}
+.home-opening {
+  position: relative;
+  isolation: isolate;
+  background: #080b13;
+}
+.home-backdrop {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 78%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 40%;
+  z-index: -2;
+}
+.home-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(102, 126, 255, 0.16), transparent 30%),
+    linear-gradient(90deg, #080b13 2%, #080b13f0 22%, #080b1370 49%, transparent 72%),
+    linear-gradient(0deg, #080a10 1%, transparent 38%);
+}
+.home-opening-inner {
+  min-height: clamp(660px, 92svh, 930px);
+  padding-block: clamp(150px, 18vh, 215px) 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+}
+.home-headline {
+  max-width: 560px;
+}
+.home-byline {
+  color: #f0ddc4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.home-byline::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #ff6935;
+}
+.home-headline h1 {
+  font-size: clamp(78px, 8.9vw, 144px);
+  font-weight: 450;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  margin: 23px 0 27px;
+}
+.home-headline h1 em {
+  display: inline-block;
+  color: #ffd5aa;
+  font-weight: 450;
+  line-height: 1.03;
+}
+.home-lead {
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.6;
+  max-width: 38ch;
+  margin: 0;
+  color: #e3dfd6;
+}
+.home-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 28px;
+  padding: 14px 20px;
+  background: #ff6c37;
+  color: #171412;
+  font-weight: 750;
+  font-size: 14px;
+}
+.home-primary:hover {
+  background: #ff9366;
+}
+.home-services {
+  padding: clamp(64px, 7.5vw, 116px) 0;
+  color: #24231e;
+  background: #f0ece4;
+}
+.home-section-heading {
+  margin-bottom: 36px;
+}
+.home-section-heading .studio-label {
+  color: #6b4b36;
+}
+.home-section-heading h2 {
+  font-size: clamp(46px, 5.2vw, 84px);
+  line-height: 1.11;
+  font-weight: 450;
+  letter-spacing: -0.06em;
+  margin: 12px 0 0;
+}
+.home-paths {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(24px, 3.5vw, 64px);
+}
+.home-paths article {
+  min-width: 0;
+}
+.home-paths a {
+  display: block;
+}
+.home-poster {
+  height: clamp(210px, 24vw, 380px);
+  overflow: hidden;
+  background: #1e2529;
+}
+.home-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.voice-poster img {
+  object-position: 50% 40%;
+}
+.home-card-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+}
+.home-card-copy h3 {
+  margin: 0;
+  font-size: clamp(23px, 2.3vw, 39px);
+  line-height: 1.16;
+  font-weight: 550;
+  letter-spacing: -0.05em;
+}
+.home-card-copy svg {
+  width: 25px;
+  height: 25px;
+}
+.home-paths p {
+  max-width: 53ch;
+  margin: 12px 0 0;
+  line-height: 1.65;
+  color: #514d45;
+}
+.home-paths a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 700px) {
+  .home-opening-inner {
+    min-height: 760px;
+    padding-block: 310px 22px;
+    gap: 29px;
+  }
+  .home-backdrop {
+    width: 100%;
+    height: 55%;
+    top: 65px;
+    object-position: center 28%;
+  }
+  .home-opening::before {
+    background:
+      radial-gradient(circle at 78% 15%, rgba(102, 126, 255, 0.18), transparent 38%),
+      linear-gradient(0deg, #080b13 36%, #080b13f0 44%, #080b13a3 56%, transparent 75%);
+  }
+  .home-headline h1 {
+    font-size: clamp(68px, 15vw, 93px);
+    margin: 14px 0;
+  }
+  .home-lead {
+    font-size: 15px;
+  }
+  .home-paths {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .home-poster {
+    height: auto;
+    aspect-ratio: 1.8;
+  }
+  .home-section-heading h2 {
+    max-width: 12ch;
+  }
 }
