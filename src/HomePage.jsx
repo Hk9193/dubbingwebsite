@@ -6,6 +6,7 @@ import landscape from "./assets/production/adventure.webp";
 import product from "./assets/production/advertising.webp";
 import founder from "./assets/production/founder.webp";
 import face from "./assets/ai-face-hero.png";
+import desertHero from "./assets/studio/desert-hero.mp4";
 import "./home.css";
 
 const stills = [
@@ -19,7 +20,9 @@ export default function HomePage() {
   const still = stills[selected];
   return <div className="studio-home">
     <section className="home-opening" aria-labelledby="home-title">
-      <img className="home-backdrop" src={still.image} alt={still.alt} fetchPriority="high" />
+      <video className="home-backdrop" autoPlay loop muted playsInline preload="auto" poster={still.image} aria-hidden="true">
+        <source src={desertHero} type="video/mp4" />
+      </video>
       <div className="studio-width home-opening-inner">
         <div className="home-headline">
           <p className="studio-label home-byline">Digikore AI Film Studio</p>

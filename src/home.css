@@ -1,6 +1,6 @@
 .studio-home { color:#f8f4ec; background:#080a10; }
 .home-opening { position:relative; isolation:isolate; background:#080b13; }
-.home-backdrop { position:absolute; inset:0 0 0 auto; width:78%; height:100%; object-fit:cover; object-position:55% 40%; z-index:-2; }
+.home-backdrop { position:absolute; inset:0 0 0 auto; width:78%; height:100%; object-fit:cover; object-position:55% 40%; z-index:-2; filter:saturate(.82) contrast(1.04); }
 .home-opening::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at 80% 20%,rgba(102,126,255,.16),transparent 30%),linear-gradient(90deg,#080b13 2%,#080b13f0 22%,#080b1370 49%,transparent 72%),linear-gradient(0deg,#080a10 1%,transparent 38%); }
 .home-opening-inner { min-height:clamp(660px,92svh,930px); padding-block:clamp(150px,18vh,215px) 28px; display:flex; flex-direction:column; justify-content:space-between; gap:44px; }
 .home-headline { max-width:560px; }
