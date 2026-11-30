@@ -35,3 +35,7 @@ This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin con
 `src/main.jsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
 
 Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+
+## Project Brain Maintenance
+
+`brain.md` is the canonical project map for routes, components, styles, assets, typography, media, interactions, and change guidance. Whenever any project code, content, route, asset, dependency, visual style, animation, audio behavior, or responsive behavior changes, update `brain.md` in the same change so it remains accurate. Do not consider a change complete until the brain document reflects it.
