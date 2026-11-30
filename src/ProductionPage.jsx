@@ -1,58 +1,56 @@
 import { useEffect, useRef, useState } from "react";
 import { Direction } from "./SiteChrome";
-import { OFFICIAL_PRODUCTION, PRODUCTION } from "./siteLinks";
+import { PRODUCTION } from "./siteLinks";
 import threshold from "./assets/production/threshold.webp";
 import board from "./assets/production/threshold-storyboard.webp";
-import founder from "./assets/production/founder.webp";
-import microdrama from "./assets/production/microdrama.webp";
-import adventure from "./assets/production/adventure.webp";
-import advertising from "./assets/production/advertising.webp";
-import horror from "./assets/production/microdrama_horror.webp";
-import projectA1 from "./assets/production/microdrama_projecta_ep01.webp";
-import projectA2 from "./assets/production/microdrama_projecta_ep02.webp";
-import projectA3 from "./assets/production/microdrama_projecta_ep03.webp";
 import "./production.css";
 const formats = [
   {
     id: "founder",
     title: "Founder films",
     category: "Biographical film",
-    image: founder,
-    alt: "Concept still of an engineer adjusting a prototype in a sunlit workshop.",
+    videos: [
+      { title: "Orbital Glory", id: "9zsCr82LVVg" },
+      { title: "BookMyTrip", id: "EH49IjLwOJs" },
+    ],
     copy: "A turning point, a first prototype, the decision that changed a company. We build founder stories around the moments that shaped a life.",
-    projects: ["Orbital Glory", "Book My Trip"],
   },
   {
     id: "microdramas",
     title: "Microdramas",
     category: "Vertical series",
-    image: microdrama,
-    alt: "Concept still of a woman looking over her shoulder on a rain-lit street.",
+    videos: [
+      { title: "Project A Episode 1", id: "0jfTe0--g_w" },
+      { title: "Project A Episode 2", id: "nvAV3QX90Os" },
+      { title: "Project A Episode 3", id: "04AvNLyQMP8" },
+      { title: "Horror Microdrama Ep01", id: "24oSFoStEQU" },
+    ],
     copy: "Character-led episodes built for a vertical screen. Each cut carries the tension forward, from the opening beat to the cliffhanger.",
   },
   {
     id: "adventure",
     title: "CG adventures",
     category: "Animated feature",
-    image: adventure,
-    alt: "Concept still of a cloaked traveller crossing a stone bridge above a forest canyon.",
+    videos: [
+      { title: "CG Adventures", id: "30TNzJ6TKh0" },
+    ],
     copy: "We design the characters, environments and action together so even the widest shot belongs to the story.",
-    projects: ["Kingdom Games"],
   },
   {
     id: "advertising",
     title: "AI advertising",
     category: "Brand & commercial",
-    image: advertising,
-    alt: "Concept still of an amber glass bottle in a shaft of orange studio light.",
+    videos: [
+      { title: "Shoe Advertisement", id: "A9MP96mh6ew" },
+      { title: "Perfume Advertisement", id: "j5WGkg7lyaU" },
+      { title: "Car", id: "1W7MZ3NZYv4" },
+      { title: "Luxury Lipstick Commercial", id: "1WOoYc6RVwE" },
+      { title: "Wrap Food", id: "bTgLbrLVquk" },
+      { title: "DigiBank", id: "1Rs0v8Ub4FQ" },
+      { title: "Crunchova", id: "tfxc8rjP-1k" },
+    ],
     copy: "From a carefully lit product close-up to a full brand film, we develop a visual treatment around the idea at the heart of the campaign.",
   },
-];
-const episodes = [
-  { title: "Horror Microdrama", number: "01", image: horror },
-  { title: "Project A", number: "01", image: projectA1 },
-  { title: "Project A", number: "02", image: projectA2 },
-  { title: "Project A", number: "03", image: projectA3 },
 ];
 function SceneStudy() {
   const [split, setSplit] = useState(46);
@@ -174,33 +172,41 @@ function SceneStudy() {
     </section>
   );
 }
-function EpisodeList() {
+function VideoPlayer({ video, autoplay = false }) {
+  const params = autoplay
+    ? `autoplay=1&mute=1&loop=1&playlist=${video.id}&playsinline=1`
+    : "playsinline=1";
   return (
-    <details className="film-episodes">
-      <summary>
-        Explore four episodes <span aria-hidden="true">+</span>
-      </summary>
-      <div className="episode-list">
-        {episodes.map((episode) => (
-          <a
-            key={episode.title + episode.number}
-            href={OFFICIAL_PRODUCTION}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img src={episode.image} alt="" loading="lazy" width="500" height="281" />
-            <span>
-              {episode.title}
-              <small>Episode {episode.number}</small>
-            </span>
-            <Direction diagonal />
-          </a>
-        ))}
-      </div>
-    </details>
+    <iframe className="production-player" title={video.title}
+      src={`https://www.youtube.com/embed/${video.id}?${params}`}
+      loading={autoplay ? "eager" : "lazy"}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
   );
 }
-export default function ProductionPage() {
+
+function VideoGallery({ format }) {
+  return (
+    <section className="studio-width section-spacing production-gallery">
+      <a className="format-action" href={PRODUCTION + "/" + format.id}>Back to production slate</a>
+      <h1 className="film-heading">{format.title}</h1>
+      <div className="gallery-videos">
+        {format.videos.map(video => (
+          <article key={video.id}>
+            <VideoPlayer video={video} />
+            <h2><a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener noreferrer">
+              {video.title} <Direction diagonal />
+            </a></h2>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function ProductionPage({ category }) {
+  const format = formats.find(item => item.id === category);
+  if (format) return <VideoGallery format={format} />;
   return (
     <div className="bg-[var(--ink)] text-[#f5f3ed]">
       <section className="film-hero page-hero" aria-labelledby="production-title">
@@ -254,20 +260,16 @@ export default function ProductionPage() {
         <div className="slate-grid">
           {formats.map((format) => (
             <article id={format.id} key={format.id} className="format-card">
-              <figure className="format-image">
-                <img src={format.image} alt={format.alt} loading="lazy" width="768" height="512" />
-                <figcaption>Concept still</figcaption>
-              </figure>
+              <div className="format-image">
+                <VideoPlayer video={format.videos[0]} autoplay />
+              </div>
               <p className="format-category studio-label">{format.category}</p>
               <h3>{format.title}</h3>
               <p className="format-description">{format.copy}</p>
-              {format.projects && (
-                <div className="format-projects">
-                  <span>Featured {format.projects.length === 1 ? "project" : "projects"}</span>
-                  {format.projects.join("  /  ")}
-                </div>
-              )}
-              {format.id === "microdramas" && <EpisodeList />}
+              <a className="format-action" href={PRODUCTION + "/videos/" + format.id}
+                aria-label={`Explore other videos in ${format.title}`}>
+                Explore other videos <Direction diagonal />
+              </a>
               {format.id === "advertising" && (
                 <a className="format-action" href={PRODUCTION + "/contact"}>
                   Discuss a campaign <Direction diagonal />

@@ -220,7 +220,7 @@ export default function App() {
       <SiteHeader page={page} />
       <main id="top" className={page === ABOUT ? undefined : "site-layout"}>
         {page === HOME ? <HomePage /> : page === ABOUT ? <AboutPage /> : production ? (
-          <ProductionPage />
+          <ProductionPage category={hash.startsWith(PRODUCTION + "/videos/") ? hash.split("/")[3] : undefined} />
         ) : (
           <>
             <section className="hero page-hero">

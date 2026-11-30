@@ -102,3 +102,17 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
   .format-image img { transition: transform .65s ease; }
   .format-card:hover .format-image img { transform: scale(1.02); }
 }
+
+.production-player { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+.format-card > .format-action { display: flex; }
+.production-gallery { background: var(--ink); color: var(--ivory); }
+.production-gallery > .format-action { margin: 0 0 24px; }
+.gallery-videos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: clamp(28px, 4vw, 64px); margin-top: 36px;
+}
+.gallery-videos article { min-width: 0; }
+.gallery-videos iframe { height: auto; aspect-ratio: 16/9; }
+.gallery-videos h2 { margin: 12px 0 0; font-size: clamp(18px, 2vw, 28px); }
+.gallery-videos h2 a { display: inline-flex; align-items: center; gap: 12px; }
+.gallery-videos h2 a:hover { color: var(--orange); }
