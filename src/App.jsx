@@ -163,9 +163,7 @@ function scrollToRoute(hash) {
     window.scrollTo({ top: 0, behavior });
     return;
   }
-  const headerHeight = document.querySelector(".studio-header")?.offsetHeight ?? 0;
-  const top = Math.max(target.getBoundingClientRect().top + window.scrollY - headerHeight, 0);
-  window.scrollTo({ top, behavior });
+  target.scrollIntoView({ block: "start", behavior });
 }
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);

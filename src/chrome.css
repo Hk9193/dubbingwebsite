@@ -1,4 +1,5 @@
 @reference "tailwindcss";
+:root { --header-height: 68px; }
 
 .studio-width {
   width: min(calc(100% - 2 * var(--gutter)), var(--container));
@@ -69,6 +70,7 @@
 .credits-grid a:hover, .credits-colophon a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .credits-colophon { border-top: 1px solid #ffffff26; @apply flex justify-between; gap: 24px; padding: 24px 0 30px; font-size: 12px; line-height: 1.6; }
 @media (max-width: 1020px) {
+  :root { --header-height: 72px; }
   .studio-header-inner { min-height: 72px; }
   .studio-wordmark { width: 146px; }
   .studio-menu-toggle { @apply grid; align-content: center; gap: 6px; justify-items: center; width: 44px; height: 44px; border: 0; @apply cursor-pointer; background: transparent; }

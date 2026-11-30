@@ -1118,6 +1118,9 @@ em {
 /* Dubbing section alignment */
 :root { --page-edge: max(var(--gutter), calc((100% - var(--container)) / 2)); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+:where(.home-services, .services-section, .intro-section, .examples-section, .cta-section, .scene-study, .film-slate, .format-card) {
+  scroll-margin-top: var(--header-height);
+}
 .eyebrow { line-height: 1.5; }
 .hero-content { margin-top: 74px; }
 .service-title { font-size: clamp(46px, 7vw, 112px); line-height: 1.02; letter-spacing: -.06em; }
