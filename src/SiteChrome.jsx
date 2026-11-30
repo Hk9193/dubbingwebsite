@@ -139,13 +139,13 @@ export function SiteFooter({ page }) {
             <a href="https://digikoreai.com/blog/index.html">Blog</a>
           </div>
           <div>
-            <h3 className="studio-label">Pune, India</h3>
+            <h3 className="studio-label">Location</h3>
             <address>
               Lalwani Triumph, Opposite Axis Bank,
               <br />
               Sakore Nagar, Viman Nagar,
               <br />
-              Pune, Maharashtra 411014
+              Pune, India 411014
             </address>
           </div>
         </div>
