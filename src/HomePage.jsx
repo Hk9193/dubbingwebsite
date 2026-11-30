@@ -16,7 +16,7 @@ export default function HomePage() {
         <div className="home-headline">
           <p className="eyebrow"><span>DIGIKORE AI</span> / FILM STUDIO</p>
           <h1 id="home-title" className="service-title">Stories in <span>motion.</span></h1>
-          <p className="hero-intro">We build worlds for the screen and give their characters a voice in another language.</p>
+          <p className="hero-intro">We build cinematic worlds with <em>VFX and AI-powered animation</em>, then carry each performance across languages with <em>lip-sync</em> dubbing and localization.</p>
           <a className="button-primary home-primary" href={HOME + "/services"}>Explore our services <Direction /></a>
         </div>
       </div>

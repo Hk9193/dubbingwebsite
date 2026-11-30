@@ -221,7 +221,7 @@ export default function ProductionPage() {
             <span>production.</span>
           </h1>
           <p className="hero-intro">
-            We bring scripts to screen with AI, animation and visual effects. Feature films,
+            We bring scripts to screen with <em>AI, animation and visual effects.</em> Feature films,
             vertical series and brand stories, shaped shot by shot.
           </p>
           <a className="button-primary film-work-link" href={PRODUCTION + "/work"}>
