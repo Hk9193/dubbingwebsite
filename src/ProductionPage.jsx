@@ -213,18 +213,18 @@ export default function ProductionPage() {
           fetchPriority="high"
         />
         <div className="film-hero-copy studio-width">
-          <p className="hero-eyeline studio-label">
-            <span /> Digikore AI <b>/</b> Film studio
+          <p className="eyebrow">
+            <span>DIGIKORE AI</span> / FILM STUDIO
           </p>
           <h1 className="service-title" id="production-title">
             AI content
             <span>production.</span>
           </h1>
-          <p className="film-intro">
+          <p className="hero-intro">
             We bring scripts to screen with AI, animation and visual effects. Feature films,
             vertical series and brand stories, shaped shot by shot.
           </p>
-          <a className="film-work-link" href={PRODUCTION + "/work"}>
+          <a className="button-primary film-work-link" href={PRODUCTION + "/work"}>
             Explore the work <Direction />
           </a>
         </div>

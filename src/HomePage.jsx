@@ -14,10 +14,10 @@ export default function HomePage() {
       </video>
       <div className="studio-width home-opening-inner">
         <div className="home-headline">
-          <p className="studio-label home-byline">Digikore AI Film Studio</p>
+          <p className="eyebrow"><span>DIGIKORE AI</span> / FILM STUDIO</p>
           <h1 id="home-title" className="service-title">Stories in <span>motion.</span></h1>
-          <p className="home-lead">We build worlds for the screen and give their characters a voice in another language.</p>
-          <a className="home-primary" href={HOME + "/services"}>Explore our services <Direction /></a>
+          <p className="hero-intro">We build worlds for the screen and give their characters a voice in another language.</p>
+          <a className="button-primary home-primary" href={HOME + "/services"}>Explore our services <Direction /></a>
         </div>
       </div>
     </section>

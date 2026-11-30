@@ -1,7 +1,5 @@
 .about-opening { background:var(--ink); color:var(--ivory); padding:clamp(138px,15vw,220px) 0 clamp(56px,7vw,110px); }
 .about-intro { display:grid; grid-template-columns:1fr .86fr; align-items:end; gap:clamp(32px,6vw,96px); }
-.about-intro .service-title span { -webkit-text-stroke-color:var(--orange); }
-.about-intro > p { margin:0 0 6px; max-width:43ch; font-size:clamp(18px,1.7vw,26px); line-height:1.54; color:var(--muted); }
 .about-team { padding:clamp(58px,7vw,108px) 0; color:var(--ivory); background:var(--ink); }
 .about-team h2 { margin:0 0 34px; font-size:clamp(44px,5.2vw,84px); font-weight:300; line-height:1.1; letter-spacing:-.06em; }
 .team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(32px,4vw,64px) clamp(20px,2.8vw,44px); }

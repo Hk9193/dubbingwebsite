@@ -52,14 +52,14 @@
   margin-left: 14px; padding: 0 20px; min-height: 42px; color: #fff; background: var(--orange);
   font-size: 11px; font-weight: 750; @apply uppercase;
 }
-.studio-book:hover { background: #d93d0a; }
+.studio-book:hover { text-decoration: underline; }
 .direction-icon { width: 18px; height: 18px; flex: none; }
 .studio-menu-toggle { @apply hidden; }
 .studio-label { font: 500 11px/1.5 'DM Mono', monospace; letter-spacing: .12em; @apply uppercase; margin: 0; }
 .studio-footer { color: #f5f3ed; background: var(--ink); }
 .credits-intro { @apply flex items-end justify-between; gap: 32px; padding: clamp(54px, 7vw, 105px) 0 48px; border-bottom: 1px solid #ffffff26; }
 .credits-intro h2 { margin: 12px 0 0; font-size: clamp(48px, 6.3vw, 94px); line-height: 1.12; letter-spacing: -.065em; font-weight: 450; }
-.credits-intro em { color: #ff9168; font-weight: 450; }
+.credits-intro em { color: var(--orange); font-weight: 450; }
 .credits-brief { @apply inline-flex; gap: 28px; @apply items-center; padding-bottom: 9px; border-bottom: 1px solid; font-weight: 700; margin-bottom: 6px; }
 .credits-grid { padding: 45px 0; @apply grid; grid-template-columns: 1.15fr 1.2fr .72fr 1.1fr; gap: 24px; }
 .credits-grid > div { @apply flex flex-col items-start; gap: 6px; }

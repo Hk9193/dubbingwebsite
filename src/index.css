@@ -126,7 +126,6 @@ em {
   width: 18px;
 }
 .button-primary:hover {
-  background: #ff7446;
   transform: translateY(-2px);
 }
 
@@ -189,7 +188,7 @@ em {
   right: 14%;
   width: 420px;
   height: 420px;
-  border-color: rgba(255, 92, 36, 0.12);
+  border-color: color-mix(in srgb, var(--orange) 12%, transparent);
 }
 .hero-lip-sync {
   @apply absolute;
@@ -199,7 +198,7 @@ em {
   width: clamp(160px, 15vw, 230px);
   color: var(--orange);
   opacity: 0;
-  filter: drop-shadow(0 0 16px rgba(255, 92, 36, 0.2));
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--orange) 20%, transparent));
   @apply pointer-events-none;
 }
 .hero-lip-sync::before {
@@ -207,7 +206,7 @@ em {
   @apply absolute;
   inset: 24% 8% 16%;
   border-radius: 50%;
-  background: rgba(255, 92, 36, 0.08);
+  background: color-mix(in srgb, var(--orange) 8%, transparent);
   filter: blur(28px);
 }
 .hero-lip-sync svg {
@@ -233,7 +232,7 @@ em {
   animation: lip-breathe 3.8s ease-in-out infinite;
 }
 .lip-sync-inner {
-  fill: rgba(255, 92, 36, 0.08);
+  fill: color-mix(in srgb, var(--orange) 8%, transparent);
   stroke: rgba(255, 255, 255, 0.72);
   stroke-width: 1;
 }
@@ -306,6 +305,7 @@ em {
   z-index: 3;
 }
 .service-title {
+  color: var(--ivory);
   max-width: 900px;
   margin: 27px 0 26px;
   font-size: clamp(62px, 7.5vw, 118px);
@@ -701,7 +701,7 @@ em {
   @apply pointer-events-none;
 }
 .showcase-tile:hover .showcase-media::after {
-  border-color: rgba(255, 92, 36, 0.72);
+  border-color: color-mix(in srgb, var(--orange) 72%, transparent);
 }
 .showcase-media video {
   @apply w-full;
@@ -776,7 +776,7 @@ em {
   height: 5px;
   border-radius: 50%;
   background: var(--orange);
-  box-shadow: 0 0 9px rgba(255, 92, 36, 0.8);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--orange) 80%, transparent);
 }
 .showcase-footer {
   @apply flex;

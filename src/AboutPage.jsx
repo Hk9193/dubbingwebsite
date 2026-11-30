@@ -21,9 +21,9 @@ export default function AboutPage() {
   return <div className="about-page">
     <section className="about-opening" aria-labelledby="about-title">
       <div className="studio-width about-intro">
-        <div><p className="studio-label home-byline">Digikore Studios Ltd</p>
+        <div><p className="eyebrow"><span>DIGIKORE</span> / STUDIOS LTD</p>
           <h1 id="about-title" className="service-title">About <span>us.</span></h1></div>
-        <p>Digikore began in Pune in 2000. Today our production and post-production teams work across Pune, Montreal and Los Angeles.</p>
+        <p className="hero-intro">Digikore began in Pune in 2000. Today our production and post-production teams work across Pune, Montreal and Los Angeles.</p>
       </div>
     </section>
     <section className="about-team" aria-labelledby="team-title">

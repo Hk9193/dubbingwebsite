@@ -120,13 +120,13 @@ function HeroLipSync() {
       <svg viewBox="0 0 260 176">
         <defs>
           <linearGradient id="lip-stroke" x1="24" y1="88" x2="236" y2="88">
-            <stop stopColor="#ff5c24" />
-            <stop offset=".52" stopColor="#ff9a76" />
-            <stop offset="1" stopColor="#ff5c24" />
+            <stop stopColor="var(--orange)" />
+            <stop offset=".52" stopColor="var(--orange)" />
+            <stop offset="1" stopColor="var(--orange)" />
           </linearGradient>
           <radialGradient id="lip-fill">
-            <stop stopColor="#ff5c24" stopOpacity=".18" />
-            <stop offset="1" stopColor="#ff5c24" stopOpacity="0" />
+            <stop stopColor="var(--orange)" stopOpacity=".18" />
+            <stop offset="1" stopColor="var(--orange)" stopOpacity="0" />
           </radialGradient>
         </defs>
         <ellipse className="lip-sync-halo" cx="130" cy="88" rx="104" ry="68" />
