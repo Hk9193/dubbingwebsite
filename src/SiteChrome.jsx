@@ -146,7 +146,7 @@ export function SiteFooter({ page }) {
         </div>
         <div className="credits-colophon">
           <span>© 2026 Digikore Studios Ltd. All rights reserved.</span>
-          <a href={root} onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}>
+          <a href={root} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
             Back to top ↑
           </a>
         </div>

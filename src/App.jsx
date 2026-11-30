@@ -156,8 +156,16 @@ function HeroLipSync() {
 }
 function scrollToRoute(hash) {
   const fragment = hash.startsWith("#/") ? hash.split("/")[2] : hash.slice(1);
-  if (fragment) document.getElementById(fragment)?.scrollIntoView({ block: "start" });
-  else window.scrollTo({ top: 0, behavior: "instant" });
+  const target = fragment ? document.getElementById(fragment) : null;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior = reduceMotion ? "instant" : "smooth";
+  if (!target) {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
+  const headerHeight = document.querySelector(".studio-header")?.offsetHeight ?? 0;
+  const top = Math.max(target.getBoundingClientRect().top + window.scrollY - headerHeight, 0);
+  window.scrollTo({ top, behavior });
 }
 export default function App() {
   const [hash, setHash] = useState(window.location.hash);
@@ -195,28 +203,7 @@ export default function App() {
       ? "AI Content Production | Digikore Studios"
       : "Lip Sync Dubbing & Localization | Digikore Studios";
     const frame = requestAnimationFrame(() => scrollToRoute(hash));
-    if (hash !== PRODUCTION) return () => cancelAnimationFrame(frame);
-
-    const controller = new AbortController();
-    const scroll = window.setTimeout(() => {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById("scene-study")?.scrollIntoView({
-        block: "start",
-        behavior: reduceMotion ? "instant" : "smooth",
-      });
-      controller.abort();
-    }, 700);
-    const cancelScroll = () => {
-      window.clearTimeout(scroll);
-      controller.abort();
-    };
-    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
-      window.addEventListener(event, cancelScroll, { passive: true, signal: controller.signal });
-    }
-    return () => {
-      cancelAnimationFrame(frame);
-      cancelScroll();
-    };
+    return () => cancelAnimationFrame(frame);
   }, [hash, page, production]);
   return (
     <>
