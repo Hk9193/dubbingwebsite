@@ -93,7 +93,7 @@ function SceneStudy() {
   }, []);
   return (
     <section
-      className="scene-study bg-[var(--ink)] text-[#f5f3ed]"
+      className="section-spacing scene-study bg-[var(--ink)] text-[#f5f3ed]"
       id="scene-study"
       aria-labelledby="study-title"
     >
@@ -203,7 +203,7 @@ function EpisodeList() {
 export default function ProductionPage() {
   return (
     <div className="bg-[var(--ink)] text-[#f5f3ed]">
-      <section className="film-hero" aria-labelledby="production-title">
+      <section className="film-hero page-hero" aria-labelledby="production-title">
         <img
           className="film-hero-image"
           src={threshold}
@@ -212,7 +212,7 @@ export default function ProductionPage() {
           height="941"
           fetchPriority="high"
         />
-        <div className="film-hero-copy studio-width">
+        <div className="film-hero-copy studio-width hero-stack">
           <p className="eyebrow">
             <span>DIGIKORE AI</span> / FILM STUDIO
           </p>
@@ -238,7 +238,7 @@ export default function ProductionPage() {
         </div>
       </section>
       <SceneStudy />
-      <section className="film-slate studio-width" aria-labelledby="slate-title" id="work">
+      <section className="section-spacing film-slate studio-width" aria-labelledby="slate-title" id="work">
         <div className="slate-heading">
           <div>
             <p className="studio-label film-kicker">Production formats</p>

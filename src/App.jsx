@@ -91,7 +91,7 @@ function FeatureFilm() {
         <source src={demoVideo} type="video/mp4" />
       </video>
       <div className="feature-film-shade" />
-      <div className="feature-film-copy">
+      <div className="studio-width feature-film-copy">
         <p className="eyebrow">WATCH THE PERFORMANCE</p>
         <h2>
           One scene.
@@ -212,18 +212,18 @@ export default function App() {
   return (
     <>
       <SiteHeader page={page} />
-      <main id="top">
+      <main id="top" className={page === ABOUT ? undefined : "site-layout"}>
         {page === HOME ? <HomePage /> : page === ABOUT ? <AboutPage /> : production ? (
           <ProductionPage />
         ) : (
           <>
-            <section className="hero">
+            <section className="hero page-hero">
               <img className="hero-face" style={dubbingHero ? { width: "100%", height: "100%", right: 0, top: 0, objectPosition: "78% center" } : undefined} src={dubbingHero || heroFace} alt="" />
               <div className="hero-grain" />
               <div className="hero-orbit hero-orbit-one" />
               <div className="hero-orbit hero-orbit-two" />
               <HeroLipSync />
-              <div className="hero-content">
+              <div className="studio-width hero-content hero-stack">
                 <p className="eyebrow">
                   <span>AI POWERED</span> / GLOBAL CONTENT
                 </p>
@@ -254,7 +254,7 @@ export default function App() {
               </div>
             </section>
 
-            <section className="services-section" id="services">
+            <section className="studio-width section-spacing services-section" id="services">
               <div className="services-heading">
                 <p className="eyebrow">TWO WAYS TO WORK WITH US</p>
                 <h2>
@@ -295,7 +295,7 @@ export default function App() {
 
             <FeatureFilm />
 
-            <section className="intro-section" id="about">
+            <section className="studio-width section-spacing intro-section" id="about">
               <img className="intro-watermark" src={lineFaceWatermark} alt="" aria-hidden="true" />
               <div className="section-number">01</div>
               <div className="intro-kicker">
@@ -319,53 +319,57 @@ export default function App() {
               </div>
             </section>
 
-            <section className="examples-section" id="examples">
-              <div className="examples-head">
-                <p className="eyebrow">SEE IT IN ACTION</p>
-                <h2>
-                  Same emotion.
-                  <br />
-                  <em>A new language.</em>
-                </h2>
-                <p>
-                  Explore sample layouts for localized content across different formats. The
-                  supplied demo is shared across these previews.
-                </p>
-              </div>
-              <div className="showcase-grid">
-                {showcaseVideos.map((video, index) => (
-                  <VideoTile key={`${video.title}-${video.language}`} index={index} {...video} />
-                ))}
-              </div>
-              <div className="showcase-footer">
-                <span>MORE WORK ADDED REGULARLY</span>
-                <a href={DUBBING + "/contact"}>
-                  Start your project <ArrowIcon />
-                </a>
+            <section className="section-spacing examples-section" id="examples">
+              <div className="studio-width">
+                <div className="examples-head">
+                  <p className="eyebrow">SEE IT IN ACTION</p>
+                  <h2>
+                    Same emotion.
+                    <br />
+                    <em>A new language.</em>
+                  </h2>
+                  <p>
+                    Explore sample layouts for localized content across different formats. The
+                    supplied demo is shared across these previews.
+                  </p>
+                </div>
+                <div className="showcase-grid">
+                  {showcaseVideos.map((video, index) => (
+                    <VideoTile key={`${video.title}-${video.language}`} index={index} {...video} />
+                  ))}
+                </div>
+                <div className="showcase-footer">
+                  <span>MORE WORK ADDED REGULARLY</span>
+                  <a href={DUBBING + "/contact"}>
+                    Start your project <ArrowIcon />
+                  </a>
+                </div>
               </div>
             </section>
 
-            <section className="cta-section" id="contact">
+            <section className="section-spacing cta-section" id="contact">
               <img className="cta-background" src={localizationLineArt} alt="" aria-hidden="true" />
-              <div className="cta-line" />
-              <p className="eyebrow">YOUR STORY, EVERYWHERE</p>
-              <h2>
-                Ready to localize your
-                <br />
-                content <em>worldwide?</em>
-              </h2>
-              <p>
-                Break global distribution barriers with seamless AI dubbing and natural lip-sync
-                that sounds completely authentic to native audiences everywhere.
-              </p>
-              <a
-                className="button-primary"
-                href={CONSULTATION}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Book a consultation <ArrowIcon />
-              </a>
+              <div className="studio-width">
+                <div className="cta-line" />
+                <p className="eyebrow">YOUR STORY, EVERYWHERE</p>
+                <h2>
+                  Ready to localize your
+                  <br />
+                  content <em>worldwide?</em>
+                </h2>
+                <p>
+                  Break global distribution barriers with seamless AI dubbing and natural lip-sync
+                  that sounds completely authentic to native audiences everywhere.
+                </p>
+                <a
+                  className="button-primary"
+                  href={CONSULTATION}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Book a consultation <ArrowIcon />
+                </a>
+              </div>
             </section>
           </>
         )}
