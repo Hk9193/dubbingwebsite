@@ -90,6 +90,7 @@ svg {
 
 main {
   @apply overflow-hidden;
+  padding-top: var(--header-height);
   background: #030303;
 }
 .eyebrow {
