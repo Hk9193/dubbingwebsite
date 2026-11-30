@@ -155,7 +155,13 @@ function HeroLipSync() {
   );
 }
 function scrollToRoute(hash) {
-  const fragment = hash.startsWith("#/") ? hash.split("/")[2] : hash.slice(1);
+  const parts = hash.split("/");
+  const fragment =
+    hash.startsWith("#/") && parts.length > 2
+      ? parts[2]
+      : hash.startsWith("#/")
+        ? ""
+        : hash.slice(1);
   const target = fragment ? document.getElementById(fragment) : null;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const behavior = reduceMotion ? "instant" : "smooth";
