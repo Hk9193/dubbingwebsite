@@ -62,8 +62,10 @@
 .credits-intro h2 { margin: 12px 0 0; font-size: clamp(48px, 6.3vw, 94px); line-height: 1.12; letter-spacing: -.065em; font-weight: 450; }
 .credits-intro em { color: var(--orange); font-weight: 450; }
 .credits-brief { @apply inline-flex; gap: 28px; @apply items-center; padding-bottom: 9px; border-bottom: 1px solid; font-weight: 700; margin-bottom: 6px; }
-.credits-grid { padding: 45px 0; @apply grid; grid-template-columns: 1.15fr 1.2fr .72fr 1.1fr; gap: 24px; }
+.credits-grid { padding: 45px 0; @apply grid; grid-template-columns: 1.05fr .72fr 1.2fr .72fr 1.1fr; gap: 24px; }
 .credits-grid > div { @apply flex flex-col items-start; gap: 6px; }
+.credits-accreditation { align-self: center; }
+.credits-accreditation img { height: 54px; max-width: 100%; width: auto; object-fit: contain; }
 .credits-grid h3 { margin-bottom: 9px; color: #bcb9b0; }
 .credits-grid .studio-wordmark { width: 158px; margin-top: -13px; }
 .credits-grid a:not(.studio-wordmark), .credits-grid address { font-size: 14px; line-height: 1.65; font-style: normal; }
@@ -88,7 +90,6 @@
 @media (max-width: 600px) {
   .credits-intro { @apply items-start flex-col; gap: 20px; padding-bottom: 32px; }
   .credits-grid { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
-  .credits-brand { grid-column: 1 / -1; }
   .credits-grid > div:last-child { grid-column: 1 / -1; }
   .credits-colophon { flex-wrap: wrap; gap: 12px 20px; }
 }

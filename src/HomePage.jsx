@@ -1,3 +1,4 @@
+import ClientMarquee from "./ClientMarquee";
 import { Direction } from "./SiteChrome";
 import { HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import threshold from "./assets/production/threshold.webp";
@@ -26,14 +27,15 @@ export default function HomePage() {
         <div className="home-section-heading"><p className="studio-label">Our services</p>
           <h2>Where does your story begin?</h2></div>
         <div className="home-paths">
-          <article><a href={PRODUCTION}><div className="home-poster"><img src={threshold} style={{ objectPosition: "right 65%" }} alt="A lone traveler stands beneath a monumental circular portal in an orange desert." loading="lazy" /></div>
-            <div className="home-card-copy"><h3>AI Content Production</h3><Direction diagonal /></div>
-            <p>Bring us a script, a character or the seed of a campaign. We shape it into a film, an animated world or a vertical series.</p></a></article>
           <article><a href={DUBBING}><div className="home-poster voice-poster"><img src={face} alt="Digital facial contours used to illustrate lip sync." loading="lazy" /></div>
             <div className="home-card-copy"><h3>Lip Sync Dubbing &amp; Localization</h3><Direction diagonal /></div>
             <p>Bring us the finished scene. We align dialogue and lip movement so a new audience can follow every pause and expression.</p></a></article>
+          <article><a href={PRODUCTION}><div className="home-poster"><img src={threshold} style={{ objectPosition: "right 65%" }} alt="A lone traveler stands beneath a monumental circular portal in an orange desert." loading="lazy" /></div>
+            <div className="home-card-copy"><h3>AI Content Production</h3><Direction diagonal /></div>
+            <p>Bring us a script, a character or the seed of a campaign. We shape it into a film, an animated world or a vertical series.</p></a></article>
         </div>
       </div>
     </section>
+    <ClientMarquee />
   </div>;
 }

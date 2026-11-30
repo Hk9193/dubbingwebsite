@@ -23,7 +23,11 @@ export default function AboutPage() {
       <div className="studio-width about-intro">
         <div><p className="eyebrow"><span>DIGIKORE</span> / STUDIOS LTD</p>
           <h1 id="about-title" className="service-title">About <span>us.</span></h1></div>
-        <p className="hero-intro">Digikore began in Pune in 2000. Today our production and post-production teams work across Pune, Montreal and Los Angeles.</p>
+        <div className="about-overview">
+          <p>Digikore Studios Ltd. opened in Pune in 2000. For more than 25 years, our artists have helped filmmakers tell stories for feature films and episodic television.</p>
+          <p>Today, our teams in Pune, Montreal and Los Angeles deliver Hollywood-grade visual effects and AI-powered production for major studios and streaming platforms. Our lip-sync dubbing and localization artists carry each performance into a new language, matching the dialogue to the actor’s timing and expression.</p>
+          <p>Our TPN Gold Star status reflects the security practices we bring to our clients’ work.</p>
+        </div>
       </div>
     </section>
     <section className="about-team" aria-labelledby="team-title">

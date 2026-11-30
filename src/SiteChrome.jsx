@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import tpnGoldStar from "./assets/partners/tpn-gold-star.avif";
 import logo from "./assets/digikore-studios-logo.webp";
 import { CONSULTATION, ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import "./chrome.css";
@@ -10,8 +11,8 @@ export function Direction({ diagonal = false }) {
   );
 }
 const services = [
-  { href: PRODUCTION, name: "AI Content Production" },
   { href: DUBBING, name: "Lip Sync Dubbing & Localization" },
+  { href: PRODUCTION, name: "AI Content Production" },
 ];
 function Wordmark() {
   return (
@@ -83,7 +84,7 @@ export function SiteHeader({ page }) {
           className={"studio-nav" + (menuOpen ? " is-open" : "")}
           aria-label="Main navigation"
         >
-          {[{ href: HOME, name: "Home" }, { href: ABOUT, name: "About Us" }, ...services].map(link => (
+          {[{ href: HOME, name: "Home" }, ...services, { href: ABOUT, name: "About Us" }].map(link => (
             <a key={link.href} href={link.href} aria-current={link.href === page ? "page" : undefined}>{link.name}</a>
           ))}
           <a className="studio-book" href={CONSULTATION} target="_blank" rel="noopener noreferrer">
@@ -119,6 +120,10 @@ export function SiteFooter({ page }) {
           <div className="credits-brand">
             <Wordmark />
             <a href="mailto:info@digikore.com">info@digikore.com</a>
+            <a href="https://digikorevfx.com/" target="_blank" rel="noopener noreferrer">digikorevfx.com</a>
+          </div>
+          <div className="credits-accreditation">
+            <img src={tpnGoldStar} alt="TPN Trusted Partner Network – Gold Star" />
           </div>
           <div>
             <h3 className="studio-label">Services</h3>
@@ -146,7 +151,7 @@ export function SiteFooter({ page }) {
         </div>
         <div className="credits-colophon">
           <span>© 2026 Digikore Studios Ltd. All rights reserved.</span>
-          <a href={root} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          <a href={root}>
             Back to top ↑
           </a>
         </div>
