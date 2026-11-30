@@ -32,10 +32,10 @@ export default function ClientMarquee() {
           ))}
         </div>
       </div>
-      <button className="client-toggle" type="button" onClick={() => setPaused(!paused)}
+      {/* <button className="client-toggle" type="button" onClick={() => setPaused(!paused)}
         aria-label={paused ? "Play client logo animation" : "Pause client logo animation"}>
         <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
-      </button>
+      </button> */}
     </section>
   );
 }
