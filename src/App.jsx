@@ -91,6 +91,12 @@ function FeatureFilm() {
         <source src={demoVideo} type="video/mp4" />
       </video>
       <div className="feature-film-shade" />
+      <div className="film-panel-labels">
+        <span className="film-panel-mirror">MIRROR SCENE</span>
+        <span className="film-panel-angle">INVERTED ANGLE</span>
+        <span className="film-panel-crowd">CROWD ISOLATION</span>
+        <span className="film-panel-running">RUNNING SCENE</span>
+      </div>
       <div className="studio-width feature-film-copy">
         <p className="eyebrow">WATCH THE PERFORMANCE</p>
         <h2>
