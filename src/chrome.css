@@ -93,3 +93,67 @@
   .credits-grid > div:last-child { grid-column: 1 / -1; }
   .credits-colophon { flex-wrap: wrap; gap: 12px 20px; }
 }
+
+.dubbing-footer { background: #000; }
+.dubbing-footer-intro {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.footer-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-height: clamp(320px, 37vw, 580px);
+  padding: 54px 0 78px;
+  text-align: center;
+  background: radial-gradient(ellipse 38% 55% at 50% 48%, #381609 0%, #190b06 42%, transparent 100%);
+}
+.footer-art::after {
+  content: "";
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  width: min(88%, 820px);
+  height: clamp(14px, 2vw, 30px);
+  transform: translateX(-50%) rotate(-2deg);
+  border-top: 1px solid #d76c31;
+  border-radius: 50%;
+  mask-image: linear-gradient(90deg, transparent, #0009 20%, #000 58%, transparent);
+  pointer-events: none;
+}
+.footer-art-tracks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(96%, 760px);
+  transform: translate(-50%, -50%) rotate(-2deg);
+  overflow: hidden;
+  color: rgb(255 132 69 / 25%);
+  font: 500 clamp(8px, .7vw, 12px)/1.95 "DM Mono", monospace;
+  letter-spacing: .19em;
+  white-space: nowrap;
+  mask-image: radial-gradient(ellipse closest-side, #000 25%, transparent 100%);
+  pointer-events: none;
+}
+.footer-art-tracks span { display: block; }
+.footer-art-tracks span:nth-child(even) { transform: translateX(-7%); }
+.footer-art-title { position: relative; z-index: 1; }
+.footer-art-title .studio-label { color: #c6bcb6; letter-spacing: .28em; }
+.footer-art-title h2 {
+  margin: 12px 0 0;
+  color: #fff;
+  font: 300 clamp(38px, 4.7vw, 84px)/1.04 "Manrope", sans-serif;
+  letter-spacing: -.065em;
+}
+.footer-art-title em {
+  display: block;
+  color: var(--orange);
+  font: italic 500 1em/1.14 "Playfair Display", serif;
+  letter-spacing: -.055em;
+}
+.dubbing-footer-intro > .credits-brief { position: absolute; bottom: 20px; right: 0; }
+@media (max-width: 600px) {
+  .dubbing-footer-intro > .credits-brief { right: 50%; transform: translateX(50%); white-space: nowrap; }
+}

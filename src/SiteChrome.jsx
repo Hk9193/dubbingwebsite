@@ -95,18 +95,43 @@ export function SiteHeader({ page }) {
     </header>
   );
 }
+function DubbingFooterArt() {
+  const tracks = [
+    "SPEAK · VOICE · DUB · LOCALIZE · SYNC",
+    "VOICE · DIGIKORE · STORY · PERFORM",
+    "LOCALIZE · PERFORM · DIGIKORE · SPEAK",
+    "DIGIKORE · STORY · VOICE · DUB · AI",
+    "AI · LOCALIZE · SYNC · PERFORM · STORY",
+    "VOICE · STORY · DIGIKORE · SPEAK · SYNC",
+    "DIGIKORE · DUB · LOCALIZE · VOICE · SYNC",
+  ];
+  return (
+    <div className="footer-art">
+      <div className="footer-art-tracks" aria-hidden="true">
+        {tracks.map(track => <span key={track}>{track} · {track}</span>)}
+      </div>
+      <div className="footer-art-title">
+        <p className="studio-label">SPEAK TO THE WORLD</p>
+        <h2>Every word.<em>Perfectly in sync.</em></h2>
+      </div>
+    </div>
+  );
+}
+
 export function SiteFooter({ page }) {
   const root = page;
   return (
-    <footer className="studio-footer" id={page !== DUBBING ? "contact" : undefined}>
+    <footer className={page === DUBBING ? "studio-footer dubbing-footer" : "studio-footer"} id={page !== DUBBING ? "contact" : undefined}>
       <div className="studio-width">
-        <div className="credits-intro">
+        <div className={page === DUBBING ? "dubbing-footer-intro" : "credits-intro"}>
+          {page === DUBBING ? <DubbingFooterArt /> : (
           <div>
             <p className="studio-label">Project enquiries</p>
             <h2>
-              Let’s make <em>{page === DUBBING ? "it travel." : page === PRODUCTION ? "a film." : "your next story."}</em>
+              Let’s make <em>{page === PRODUCTION ? "a film." : "your next story."}</em>
             </h2>
           </div>
+          )}
           <a
             className="credits-brief"
             href={CONSULTATION}
