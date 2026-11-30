@@ -136,7 +136,7 @@ export function SiteFooter({ page }) {
           <div>
             <h3 className="studio-label">Studio</h3>
             <a href={ABOUT}>About Digikore</a>
-            <a href="https://digikoreai.com/blog/index.html">Blog</a>
+            {/* <a href="https://digikoreai.com/blog/index.html">Blog</a> */}
           </div>
           <div>
             <h3 className="studio-label">Location</h3>
