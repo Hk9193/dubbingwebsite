@@ -172,16 +172,14 @@ function SceneStudy() {
     </section>
   );
 }
-function VideoPlayer({ video, autoplay = false }) {
-  const params = autoplay
-    ? `autoplay=1&mute=1&loop=1&playlist=${video.id}&playsinline=1`
-    : "playsinline=1";
+function VideoPlayer({ video, loading = "lazy" }) {
+  const src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1`;
   return (
-    <iframe className="production-player" title={video.title}
-      src={`https://www.youtube.com/embed/${video.id}?${params}`}
-      loading={autoplay ? "eager" : "lazy"}
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-      referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+    <div className="production-player">
+      <iframe title={video.title} src={src} loading={loading}
+        tabIndex={-1} allow="autoplay; encrypted-media"
+        referrerPolicy="strict-origin-when-cross-origin" />
+    </div>
   );
 }
 
@@ -261,7 +259,7 @@ export default function ProductionPage({ category }) {
           {formats.map((format) => (
             <article id={format.id} key={format.id} className="format-card">
               <div className="format-image">
-                <VideoPlayer video={format.videos[0]} autoplay />
+                <VideoPlayer video={format.videos[0]} loading="eager" />
               </div>
               <p className="format-category studio-label">{format.category}</p>
               <h3>{format.title}</h3>
