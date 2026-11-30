@@ -9,12 +9,12 @@ import "./home.css";
 
 export default function HomePage() {
   return <div className="studio-home">
-    <section className="home-opening" aria-labelledby="home-title">
+    <section className="home-opening page-hero" aria-labelledby="home-title">
       <video className="home-backdrop home-intro-video" autoPlay loop muted playsInline preload="auto" poster={desertHeroPoster} aria-hidden="true">
         <source src={desertHero} type="video/mp4" />
       </video>
       <div className="studio-width home-opening-inner">
-        <div className="home-headline">
+        <div className="home-headline hero-stack">
           <p className="eyebrow"><span>DIGIKORE AI</span> / FILM STUDIO</p>
           <h1 id="home-title" className="service-title">Stories in <span>motion.</span></h1>
           <p className="hero-intro">We build cinematic worlds with <em>VFX and AI-powered animation</em>, then carry each performance across languages with <em>lip-sync</em> dubbing and localization.</p>
@@ -22,7 +22,7 @@ export default function HomePage() {
         </div>
       </div>
     </section>
-    <section id="services" className="home-services">
+    <section id="services" className="section-spacing home-services">
       <div className="studio-width">
         <div className="home-section-heading"><p className="studio-label">Our services</p>
           <h2>Where does your story begin?</h2></div>
