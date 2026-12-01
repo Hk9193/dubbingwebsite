@@ -20,12 +20,12 @@ const media = import.meta.glob("./assets/dubbing/*.{mp4,webp}", { eager: true, i
 const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
 const dubbingHero = dubbingAsset("hero.webp");
 const showcaseVideos = [
-  { title: "Horror", src: horrorVideo, poster: horrorPoster, language: "English → Hindi" },
-  { title: "3D Animate", src: dubbingAsset("brand-story.mp4"), poster: dubbingAsset("brand-story.webp"), language: "English → French" },
-  { title: "Character dialogue", src: loneStarVideo, poster: loneStarPoster, language: "English → Japanese" },
-  { title: "Brand story", src: strangerVideo, poster: strangerPoster, language: "English → French" },
+  { title: "Horror", src: horrorVideo, poster: horrorPoster, language: "English → Hindi → French → German" },
+  { title: "3D Animated", src: dubbingAsset("brand-story.mp4"), poster: dubbingAsset("brand-story.webp"), language: "English → French → Japanese → Korean → Vietnamese" },
+  { title: "Inverted Angle ", src: loneStarVideo, poster: loneStarPoster, language: "English → French" },
+  { title: "Continuous Monologue", src: strangerVideo, poster: strangerPoster, language: "English → French → Japanese → Korean → Spanish" },
   { title: "Social series", language: "English → Bengali", duration: "00:18" },
-  { title: "Documentary", src: orbitVideo, poster: orbitPoster, language: "English → Hindi" },
+  { title: "Orbital Glory", src: orbitVideo, poster: orbitPoster, language: "English → Hindi → Bengali → Spanish → French → Arabic → Indonesian → Mandarin → Portuguese → Russian" },
 ];
 function ArrowIcon() {
   return (
