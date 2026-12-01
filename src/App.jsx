@@ -134,7 +134,7 @@ function DubbingStage({ stage }) {
     <p className="stage-badge">{stage.badge}</p>
     <div className="stage-frame">
       {stage.audio && <img src={stage.poster} alt="" />}
-      <Element ref={media} src={stage.src} muted={muted} preload="metadata"
+      <Element ref={media} className={stage.audio ? "stage-audio" : undefined} src={stage.src} muted={muted} controls={playing} preload="metadata"
         {...(stage.audio ? {} : { poster: stage.poster, playsInline: true, disablePictureInPicture: true })}
         controlsList="nodownload noplaybackrate" aria-label={stage.title}
         onContextMenu={e => e.preventDefault()} onPlay={e => {
@@ -143,9 +143,11 @@ function DubbingStage({ stage }) {
             setPlaying(true);
           }
         }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+      {!playing && <button className="showcase-play stage-play" type="button" onClick={togglePlayback} aria-label={`Play ${stage.title}`}>
+        <PlayIcon />
+      </button>}
     </div>
     <div className="stage-controls">
-      <button type="button" aria-label={(playing ? "Pause " : "Play ") + stage.title} onClick={togglePlayback}>{playing ? "Pause" : "Play"}</button>
       <button type="button" aria-label={(muted ? "Unmute " : "Mute ") + stage.title} onClick={() => setMuted(!muted)}>{muted ? "Unmute" : "Mute"}</button>
     </div>
     {failed && <p role="status">Playback could not start. Please try again.</p>}
