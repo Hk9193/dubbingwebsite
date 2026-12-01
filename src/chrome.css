@@ -105,17 +105,17 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  min-height: clamp(320px, 37vw, 580px);
-  padding: 54px 0 78px;
+  min-height: clamp(290px, 32vw, 500px);
+  padding: 46px 0 72px;
   text-align: center;
-  background: radial-gradient(ellipse 38% 55% at 50% 48%, #381609 0%, #190b06 42%, transparent 100%);
+  background: radial-gradient(ellipse min(43vw, 365px) min(18vw, 155px) at 50% 48%, #381609, #190b06 52%, transparent), #000;
 }
 .footer-art::after {
   content: "";
   position: absolute;
   top: 49%;
   left: 50%;
-  width: min(88%, 820px);
+  width: min(84%, 760px);
   height: clamp(14px, 2vw, 30px);
   transform: translateX(-50%) rotate(-2deg);
   border-top: 1px solid #d76c31;
@@ -128,9 +128,9 @@
   top: 50%;
   left: 50%;
   width: min(96%, 760px);
-  transform: translate(-50%, -50%) rotate(-2deg);
+  transform: translate(-50%, -50%) perspective(620px) rotateY(-12deg) rotateZ(-2deg);
   overflow: hidden;
-  color: rgb(255 132 69 / 25%);
+  color: rgb(255 132 69 / 32%);
   font: 500 clamp(8px, .7vw, 12px)/1.95 "DM Mono", monospace;
   letter-spacing: .19em;
   white-space: nowrap;
@@ -144,13 +144,13 @@
 .footer-art-title h2 {
   margin: 12px 0 0;
   color: #fff;
-  font: 300 clamp(38px, 4.7vw, 84px)/1.04 "Manrope", sans-serif;
+  font: 300 clamp(34px, 4vw, 66px)/1.02 "Manrope", sans-serif;
   letter-spacing: -.065em;
 }
 .footer-art-title em {
   display: block;
-  color: var(--orange);
-  font: italic 500 1em/1.14 "Playfair Display", serif;
+  color: #ff9168;
+  font: italic 500 1em/1.04 "Playfair Display", serif;
   letter-spacing: -.055em;
 }
 .dubbing-footer-intro > .credits-brief { position: absolute; bottom: 20px; right: 0; }
