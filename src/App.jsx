@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import heroFace from "./assets/ai-face-hero.png";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
+import horrorVideo from "./assets/dubbing/films/horror.mp4";
+import horrorPoster from "./assets/dubbing/films/horror.webp";
+import loneStarVideo from "./assets/dubbing/films/lone-star.mp4";
+import loneStarPoster from "./assets/dubbing/films/lone-star.webp";
+import strangerVideo from "./assets/dubbing/films/stranger.mp4";
+import strangerPoster from "./assets/dubbing/films/stranger.webp";
+import orbitVideo from "./assets/dubbing/films/orbit.mp4";
+import orbitPoster from "./assets/dubbing/films/orbit.webp";
 import demoVideo from "./assets/digikore-showcase.mp4";
 import lineFaceWatermark from "./assets/line-face-watermark.png";
 import localizationLineArt from "./assets/localization-line-art.jpg";
@@ -12,12 +20,12 @@ const media = import.meta.glob("./assets/dubbing/*.{mp4,webp}", { eager: true, i
 const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
 const dubbingHero = dubbingAsset("hero.webp");
 const showcaseVideos = [
-  { title: "Horror", clip: "horror", language: "English → Hindi", duration: "00:38" },
-  { title: "3D Animated", clip: "brand-story", language: "English → French" },
-  { title: "Character dialogue", language: "English → Japanese", duration: "00:31" },
-  { title: "Brand story", clip: "brand-story", language: "English → French", duration: "00:42" },
+  { title: "Horror", src: horrorVideo, poster: horrorPoster, language: "English → Hindi" },
+  { title: "3D Animate", src: dubbingAsset("brand-story.mp4"), poster: dubbingAsset("brand-story.webp"), language: "English → French" },
+  { title: "Character dialogue", src: loneStarVideo, poster: loneStarPoster, language: "English → Japanese" },
+  { title: "Brand story", src: strangerVideo, poster: strangerPoster, language: "English → French" },
   { title: "Social series", language: "English → Bengali", duration: "00:18" },
-  { title: "Documentary", clip: "horror", language: "English → Hindi" },
+  { title: "Documentary", src: orbitVideo, poster: orbitPoster, language: "English → Hindi" },
 ];
 function ArrowIcon() {
   return (
@@ -40,7 +48,7 @@ function PlayIcon() {
     </svg>
   );
 }
-function VideoTile({ index, title, language, clip }) {
+function VideoTile({ index, title, language, src = demoVideo, poster = heroFace }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const playVideo = () => {
@@ -54,11 +62,11 @@ function VideoTile({ index, title, language, clip }) {
           ref={videoRef}
           playsInline
           controls={playing}
-          preload="none"
-          poster={(clip && dubbingAsset(`${clip}.webp`)) || heroFace}
+          preload="metadata"
+          poster={poster}
           aria-label={`${title} lip-sync dubbing showcase`}
         >
-          <source src={(clip && dubbingAsset(`${clip}.mp4`)) || demoVideo} type="video/mp4" />
+          <source src={src} type="video/mp4" />
         </video>
         {!playing && (
           <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/20" />
