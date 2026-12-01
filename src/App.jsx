@@ -11,6 +11,12 @@ import strangerVideo from "./assets/dubbing/films/stranger.MOV";
 import strangerPoster from "./assets/dubbing/films/stranger.webp";
 import orbitVideo from "./assets/dubbing/films/orbit.MOV";
 import orbitPoster from "./assets/dubbing/films/orbit.webp";
+import originalScene from "./assets/dubbing/films/narcos-original.mp4";
+import originalPoster from "./assets/dubbing/films/narcos-original.webp";
+import englishVoice from "./assets/dubbing/films/narcos-voice.mp3";
+import voiceWave from "./assets/dubbing/films/narcos-wave.webp";
+import syncedScene from "./assets/dubbing/films/narcos-master.mp4";
+import syncedPoster from "./assets/dubbing/films/narcos-master.webp";
 import demoVideo from "./assets/digikore-showcase.mp4";
 import lineFaceWatermark from "./assets/line-face-watermark.png";
 import localizationLineArt from "./assets/localization-line-art.jpg";
@@ -26,8 +32,7 @@ const showcaseVideos = [
   { title: "3D Animated", src: dubbingAsset("brand-story.mp4"), poster: dubbingAsset("brand-story.webp"), language: "English → French → Japanese → Korean → Vietnamese" },
   { title: "Inverted Angle ", src: loneStarVideo, poster: loneStarPoster, language: "English → French" },
   { title: "Continuous Monologue", src: strangerVideo, poster: strangerPoster, language: "English → French → Japanese → Korean → Spanish" },
-  { title: "Social series", language: "English → Bengali", duration: "00:18" },
-  { title: "Orbital Glory", src: orbitVideo, poster: orbitPoster, language: "English → Hindi → Bengali → Spanish → French → Arabic → Indonesian → Mandarin → Portuguese → Russian" },
+  { title: "Orbital Glory", src: orbitVideo, poster: orbitPoster, language: "English • Hindi • Bengali • Spanish • French • Arabic • Indonesian • Mandarin • Portuguese • Russian" },
 ];
 function ArrowIcon() {
   return (
@@ -103,6 +108,52 @@ function VideoTile({ index, title, language, src = demoVideo, poster = heroFace 
     </article>
   );
 }
+const dubbingStages = [
+  { badge: "01 • ORIGINAL (SPANISH)", title: "Original Performance (Spanish)", src: originalScene, poster: originalPoster,
+    caption: "Unaltered Spanish scene with original facial expressions, pacing, and natural lip movement." },
+  { badge: "02 • HUMAN VOICE (ENGLISH)", title: "Human Voice Dubbing (English)", src: englishVoice, poster: voiceWave, audio: true,
+    caption: "Studio-recorded English voice performance matching emotional tone, cadence, and intent—before visual sync." },
+  { badge: "03 • AI LIP SYNC (ENGLISH)", title: "AI Lip-Synced Master (English)", src: syncedScene, poster: syncedPoster,
+    caption: "Frame-accurate mouth and jaw alignment fused with the English human voice—so every word looks natively spoken." },
+];
+
+function DubbingStage({ stage }) {
+  const media = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const Element = stage.audio ? "audio" : "video";
+
+  function togglePlayback() {
+    if (!media.current.paused) return media.current.pause();
+    setFailed(false);
+    media.current.play().catch(error => { if (error.name !== "AbortError") setFailed(true); });
+  }
+
+  return <article className="dubbing-stage">
+    <p className="stage-badge">{stage.badge}</p>
+    <div className="stage-frame">
+      {stage.audio && <img src={stage.poster} alt="" />}
+      <Element ref={media} src={stage.src} muted={muted} preload="metadata"
+        {...(stage.audio ? {} : { poster: stage.poster, playsInline: true, disablePictureInPicture: true })}
+        controlsList="nodownload noplaybackrate" aria-label={stage.title}
+        onContextMenu={e => e.preventDefault()} onPlay={e => {
+          if (!e.currentTarget.paused) {
+            activateVideo(e.currentTarget);
+            setPlaying(true);
+          }
+        }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+    </div>
+    <div className="stage-controls">
+      <button type="button" aria-label={(playing ? "Pause " : "Play ") + stage.title} onClick={togglePlayback}>{playing ? "Pause" : "Play"}</button>
+      <button type="button" aria-label={(muted ? "Unmute " : "Mute ") + stage.title} onClick={() => setMuted(!muted)}>{muted ? "Unmute" : "Mute"}</button>
+    </div>
+    {failed && <p role="status">Playback could not start. Please try again.</p>}
+    <h3>{stage.title}</h3>
+    <p className="stage-caption">{stage.caption}</p>
+  </article>;
+}
+
 function FeatureFilm() {
   const film = useRef(null);
   const [muted, setMuted] = useState(true);
@@ -370,6 +421,13 @@ export default function App() {
                     <VideoTile key={`${video.title}-${video.language}`} index={index} {...video} />
                   ))}
                 </div>
+                <section className="dubbing-equation" aria-label="Dubbing workflow comparison">
+                  <DubbingStage stage={dubbingStages[0]} />
+                  <span className="stage-operator" aria-hidden="true">+</span>
+                  <DubbingStage stage={dubbingStages[1]} />
+                  <span className="stage-operator stage-equals" aria-hidden="true">=</span>
+                  <DubbingStage stage={dubbingStages[2]} />
+                </section>
                 <div className="showcase-footer">
                   <span>MORE WORK ADDED REGULARLY</span>
                   <a href={DUBBING + "/contact"}>

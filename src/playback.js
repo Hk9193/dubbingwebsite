@@ -5,7 +5,7 @@ export function activateVideo(element, pauseEmbed = null) {
   const previous = activeEmbed;
   activeEmbed = pauseEmbed;
   if (previous && previous !== pauseEmbed) previous();
-  for (const video of document.querySelectorAll("video")) {
+  for (const video of document.querySelectorAll("video, audio")) {
     if (video !== element && !video.paused) video.pause();
   }
 }
