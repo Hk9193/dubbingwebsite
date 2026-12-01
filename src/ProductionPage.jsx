@@ -1,3 +1,4 @@
+import { activateVideo, releaseEmbed } from "./playback";
 import { useEffect, useRef, useState } from "react";
 import { Direction } from "./SiteChrome";
 import { PRODUCTION } from "./siteLinks";
@@ -17,6 +18,7 @@ const formats = [
   },
   {
     id: "microdramas",
+    previewId: "04AvNLyQMP8",
     title: "Microdramas",
     category: "Vertical series",
     videos: [
@@ -194,6 +196,13 @@ function loadYoutubeApi() {
 function VideoPlayer({ video, loading = "lazy" }) {
   const host = useRef(null);
   const player = useRef(null);
+  const wantsPlay = useRef(false);
+  const pauseEmbed = useRef(() => {
+    wantsPlay.current = false;
+    player.current?.pauseVideo();
+    setPlaying(false);
+  }).current;
+  const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
   const [muted, setMuted] = useState(true);
 
@@ -205,24 +214,59 @@ function VideoPlayer({ video, loading = "lazy" }) {
     frame.tabIndex = -1;
     frame.allow = "autoplay; encrypted-media";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=0&start=0&mute=1&loop=1&playlist=${video.id}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
     container.appendChild(frame);
     let active = true;
     setReady(false);
+    setPlaying(false);
     setMuted(true);
     loadYoutubeApi().then(YT => {
       if (!active) return;
       player.current = new YT.Player(frame, {
-        events: { onReady: () => { if (active) setReady(true); } },
+        events: {
+          onReady: () => { if (active) setReady(true); },
+          onStateChange: ({ data, target }) => {
+            if (!active) return;
+            if (data === YT.PlayerState.PLAYING && !wantsPlay.current) target.pauseVideo();
+            if (data === YT.PlayerState.ENDED && wantsPlay.current) target.playVideo();
+          },
+          onAutoplayBlocked: () => {
+            if (!active) return;
+            wantsPlay.current = false;
+            releaseEmbed(pauseEmbed);
+            setPlaying(false);
+          },
+          onError: () => {
+            if (!active) return;
+            wantsPlay.current = false;
+            releaseEmbed(pauseEmbed);
+            setPlaying(false);
+            setReady(false);
+          },
+        },
       });
     }).catch(() => setReady(false));
     return () => {
       active = false;
+      wantsPlay.current = false;
+      releaseEmbed(pauseEmbed);
       player.current?.destroy();
       player.current = null;
       container.replaceChildren();
     };
-  }, [video, loading]);
+  }, [video, loading, pauseEmbed]);
+
+  function togglePlayback() {
+    if (wantsPlay.current) {
+      pauseEmbed();
+      releaseEmbed(pauseEmbed);
+    } else {
+      activateVideo(null, pauseEmbed);
+      wantsPlay.current = true;
+      player.current.playVideo();
+      setPlaying(true);
+    }
+  }
 
   function toggleSound() {
     if (muted) player.current.unMute();
@@ -231,8 +275,12 @@ function VideoPlayer({ video, loading = "lazy" }) {
   }
 
   return (
-    <div className="production-player">
+    <div className="production-player" onContextMenu={event => event.preventDefault()}>
       <div ref={host} />
+      <button className="video-play" type="button" disabled={!ready}
+        aria-label={`${playing ? "Pause" : "Play"} ${video.title}`} onClick={togglePlayback}>
+        {playing ? "Pause" : "Play"}
+      </button>
       <button className="video-sound" type="button" disabled={!ready}
         aria-label={`Sound for ${video.title}`} aria-pressed={!muted} onClick={toggleSound}>
         {muted ? "Sound Off" : "Sound On"}
@@ -317,7 +365,7 @@ export default function ProductionPage({ category }) {
           {formats.map((format) => (
             <article id={format.id} key={format.id} className="format-card">
               <div className="format-image">
-                <VideoPlayer video={format.videos[0]} loading="eager" />
+                <VideoPlayer video={format.videos.find(video => video.id === format.previewId) || format.videos[0]} loading="eager" />
               </div>
               <p className="format-category studio-label">{format.category}</p>
               <h3>{format.title}</h3>
