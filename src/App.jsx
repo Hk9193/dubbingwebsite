@@ -1,3 +1,4 @@
+import { activateVideo } from "./playback";
 import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import heroFace from "./assets/ai-face-hero.png";
@@ -53,7 +54,6 @@ function VideoTile({ index, title, language, src = demoVideo, poster = heroFace 
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const playVideo = () => {
-    setPlaying(true);
     void videoRef.current?.play().catch(() => setPlaying(false));
   };
   return (
@@ -63,6 +63,17 @@ function VideoTile({ index, title, language, src = demoVideo, poster = heroFace 
           ref={videoRef}
           playsInline
           controls={playing}
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          onContextMenu={event => event.preventDefault()}
+          onPlay={event => {
+            if (!event.currentTarget.paused) {
+              activateVideo(event.currentTarget);
+              setPlaying(true);
+            }
+          }}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
           preload="metadata"
           poster={poster}
           aria-label={`${title} lip-sync dubbing showcase`}
@@ -93,10 +104,14 @@ function VideoTile({ index, title, language, src = demoVideo, poster = heroFace 
   );
 }
 function FeatureFilm() {
+  const film = useRef(null);
   const [muted, setMuted] = useState(true);
   return (
     <section className="feature-film" aria-label="Featured lip-sync dubbing film">
-      <video autoPlay loop muted={muted} playsInline preload="metadata" poster={heroFace}>
+      <video ref={film} autoPlay loop muted={muted} playsInline preload="metadata" poster={heroFace}
+        controlsList="nodownload noplaybackrate" disablePictureInPicture
+        onContextMenu={event => event.preventDefault()}
+        onPlay={event => { if (!event.currentTarget.paused) activateVideo(event.currentTarget); }}>
         <source src={demoVideo} type="video/mp4" />
       </video>
       <div className="feature-film-shade" />
@@ -117,7 +132,10 @@ function FeatureFilm() {
       <button
         className="feature-film-sound"
         type="button"
-        onClick={() => setMuted((value) => !value)}
+        onClick={() => {
+          if (film.current.paused) void film.current.play().catch(() => {});
+          setMuted(value => !value);
+        }}
         aria-label={muted ? "Turn featured film sound on" : "Mute featured film"}
       >
         <SoundIcon />

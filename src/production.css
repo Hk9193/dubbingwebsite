@@ -133,6 +133,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .gallery-videos h2 { margin: 12px 0 0; font-size: clamp(18px, 2vw, 28px); }
 .gallery-videos h2 a { display: inline-flex; align-items: center; gap: 12px; }
 .gallery-videos h2 a:hover { color: var(--orange); }
+.video-play,
 .video-sound {
   position: absolute;
   z-index: 2;
@@ -147,4 +148,5 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
   pointer-events: auto;
 }
 .video-sound[aria-pressed="true"] { border-color: var(--orange); }
-.video-sound:disabled { opacity: .65; }
+.video-play { right: auto; left: 12px; }
+.video-play:disabled, .video-sound:disabled { opacity: .65; }
