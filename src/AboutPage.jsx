@@ -4,7 +4,6 @@ import emilio from "./assets/studio/emilio-hernandez.webp";
 import mohit from "./assets/studio/mohit-salunke.webp";
 import satyajeet from "./assets/studio/satyajeet-kumar.webp";
 import parag from "./assets/studio/parag-patil.webp";
-import nitin from "./assets/studio/nitin-bhartia.webp";
 import vedant from "./assets/studio/vedant-shimpi.png";
 import "./about.css";
 
@@ -45,12 +44,6 @@ const leadership = [
     role: "Head of Tech",
     photo: parag,
     bio: "With deep expertise in CG, VFX, and post-production, he drives business growth through emerging technologies, strategic consulting, and operational excellence. He has led global IT operations, optimized workflows, and built high-performing teams to enhance efficiency and reduce costs. A specialist in Lean processes, solution design, and change management, he delivers innovation and impact at scale.",
-  },
-  {
-    name: "Nitin Bhartia",
-    role: "Vice President - Digital Marketing",
-    photo: nitin,
-    bio: "Nitin is an accomplished digital marketer with extensive experience in driving online marketing success globally. He works closely with business owners, decision-makers, and professionals to build impactful digital brands and generate high-quality leads. Specializing in large-scale online marketing campaigns across B2B and B2C sectors, Nitin manages comprehensive digital initiatives for global clients, delivering creative and performance-driven solutions. He also partners with small to mid-sized businesses worldwide, helping them navigate vital marketing challenges and achieve real business results.",
   },
   {
     name: "Vedant Shimpi",
