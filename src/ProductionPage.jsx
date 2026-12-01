@@ -1,4 +1,3 @@
-import { activateVideo, releaseEmbed } from "./playback";
 import { useEffect, useRef, useState } from "react";
 import { Direction } from "./SiteChrome";
 import { PRODUCTION } from "./siteLinks";
@@ -193,103 +192,88 @@ function loadYoutubeApi() {
   return youtubeApi;
 }
 
-function VideoPlayer({ video, loading = "lazy" }) {
-  const host = useRef(null);
-  const player = useRef(null);
-  const wantsPlay = useRef(false);
-  const pauseEmbed = useRef(() => {
-    wantsPlay.current = false;
-    player.current?.pauseVideo();
-    setPlaying(false);
-  }).current;
-  const [playing, setPlaying] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [muted, setMuted] = useState(true);
+const embedBase = "https://www.youtube-nocookie.com/embed/";
 
-  useEffect(() => {
-    const frame = document.createElement("iframe");
-    const container = host.current;
-    frame.title = video.title;
-    frame.loading = loading;
-    frame.tabIndex = -1;
-    frame.allow = "autoplay; encrypted-media";
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=0&start=0&mute=1&loop=1&playlist=${video.id}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
-    container.appendChild(frame);
-    let active = true;
-    setReady(false);
-    setPlaying(false);
-    setMuted(true);
-    loadYoutubeApi().then(YT => {
-      if (!active) return;
-      player.current = new YT.Player(frame, {
-        events: {
-          onReady: () => { if (active) setReady(true); },
-          onStateChange: ({ data, target }) => {
-            if (!active) return;
-            if (data === YT.PlayerState.PLAYING && !wantsPlay.current) target.pauseVideo();
-            if (data === YT.PlayerState.ENDED && wantsPlay.current) target.playVideo();
-          },
-          onAutoplayBlocked: () => {
-            if (!active) return;
-            wantsPlay.current = false;
-            releaseEmbed(pauseEmbed);
-            setPlaying(false);
-          },
-          onError: () => {
-            if (!active) return;
-            wantsPlay.current = false;
-            releaseEmbed(pauseEmbed);
-            setPlaying(false);
-            setReady(false);
-          },
-        },
-      });
-    }).catch(() => setReady(false));
-    return () => {
-      active = false;
-      wantsPlay.current = false;
-      releaseEmbed(pauseEmbed);
-      player.current?.destroy();
-      player.current = null;
-      container.replaceChildren();
-    };
-  }, [video, loading, pauseEmbed]);
-
-  function togglePlayback() {
-    if (wantsPlay.current) {
-      pauseEmbed();
-      releaseEmbed(pauseEmbed);
-    } else {
-      activateVideo(null, pauseEmbed);
-      wantsPlay.current = true;
-      player.current.playVideo();
-      setPlaying(true);
-    }
-  }
-
-  function toggleSound() {
-    if (muted) player.current.unMute();
-    else player.current.mute();
-    setMuted(!muted);
-  }
-
+function VideoPreview({ video, onOpen, loading = "lazy" }) {
   return (
-    <div className="production-player" onContextMenu={event => event.preventDefault()}>
-      <div ref={host} />
-      <button className="video-play" type="button" disabled={!ready}
-        aria-label={`${playing ? "Pause" : "Play"} ${video.title}`} onClick={togglePlayback}>
-        {playing ? "Pause" : "Play"}
-      </button>
-      <button className="video-sound" type="button" disabled={!ready}
-        aria-label={`Sound for ${video.title}`} aria-pressed={!muted} onClick={toggleSound}>
-        {muted ? "Sound Off" : "Sound On"}
+    <div className="production-player">
+      <iframe src={embedBase + video.id + "?autoplay=1&mute=1&loop=1&playlist=" + video.id
+        + "&playsinline=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0&disablekb=1"}
+        title={video.title + " silent preview"} aria-hidden="true" tabIndex={-1} loading={loading}
+        allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" />
+      <button type="button" className="preview-open" aria-haspopup="dialog"
+        aria-label={"Watch " + video.title} onClick={() => onOpen(video)}>
+        <span aria-hidden="true">⛶</span>
       </button>
     </div>
   );
 }
 
-function VideoGallery({ format }) {
+function FilmDialog({ video, onClose }) {
+  const dialog = useRef(null);
+  const host = useRef(null);
+  const player = useRef(null);
+  const [ready, setReady] = useState(false);
+  const [muted, setMuted] = useState(false);
+
+  useEffect(() => {
+    const element = dialog.current;
+    const container = host.current;
+    const overflow = document.body.style.overflow;
+    if (!element.open) element.showModal();
+    document.body.style.overflow = "hidden";
+    const frame = document.createElement("iframe");
+    frame.title = video.title;
+    frame.allow = "autoplay; encrypted-media; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.src = embedBase + video.id + "?autoplay=1&mute=0&controls=1&rel=0&playsinline=1&enablejsapi=1&origin="
+      + encodeURIComponent(window.location.origin);
+    container.appendChild(frame);
+    const close = () => element.close();
+    window.addEventListener("hashchange", close);
+    let active = true;
+    loadYoutubeApi().then(YT => {
+      if (!active) return;
+      player.current = new YT.Player(frame, { events: {
+        onReady: ({ target }) => {
+          if (!active) return;
+          setMuted(target.isMuted());
+          setReady(true);
+        },
+      } });
+    }).catch(() => {});
+    return () => {
+      active = false;
+      window.removeEventListener("hashchange", close);
+      document.body.style.overflow = overflow;
+      player.current?.destroy();
+      player.current = null;
+      container.replaceChildren();
+    };
+  }, [video]);
+
+  function toggleSound() {
+    const next = !player.current.isMuted();
+    if (next) player.current.mute();
+    else player.current.unMute();
+    setMuted(next);
+  }
+
+  return (
+    <dialog className="film-dialog" ref={dialog} aria-labelledby="film-dialog-title"
+      onClose={onClose} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
+      <header>
+        <h2 id="film-dialog-title">{video.title}</h2>
+        <button type="button" disabled={!ready} onClick={toggleSound}>{muted ? "Unmute" : "Mute"}</button>
+        <button type="button" autoFocus aria-label="Close video" onClick={() => dialog.current.close()}>×</button>
+      </header>
+      <div className="film-dialog-screen" ref={host} />
+    </dialog>
+  );
+}
+
+function VideoGallery({ format, onOpen }) {
   return (
     <section className="studio-width section-spacing production-gallery">
       <a className="format-action" href={PRODUCTION + "/" + format.id}>Back to production slate</a>
@@ -297,10 +281,8 @@ function VideoGallery({ format }) {
       <div className="gallery-videos">
         {format.videos.map(video => (
           <article key={video.id}>
-            <VideoPlayer video={video} />
-            <h2><a href={`https://youtu.be/${video.id}`} target="_blank" rel="noopener noreferrer">
-              {video.title} <Direction diagonal />
-            </a></h2>
+            <VideoPreview video={video} onOpen={onOpen} />
+            <h2><button type="button" onClick={() => onOpen(video)}>{video.title} <Direction diagonal /></button></h2>
           </article>
         ))}
       </div>
@@ -310,8 +292,12 @@ function VideoGallery({ format }) {
 
 export default function ProductionPage({ category }) {
   const format = formats.find(item => item.id === category);
-  if (format) return <VideoGallery format={format} />;
-  return (
+  const [selected, setSelected] = useState(null);
+  const microdramas = formats.find(item => item.id === "microdramas");
+  const [episode, setEpisode] = useState(() => microdramas.videos.findIndex(video => video.id === microdramas.previewId));
+  return <>
+    {selected && <FilmDialog video={selected} onClose={() => setSelected(null)} />}
+    {format ? <VideoGallery format={format} onOpen={setSelected} /> : (
     <div className="bg-[var(--ink)] text-[#f5f3ed]">
       <section className="film-hero page-hero" aria-labelledby="production-title">
         <img
@@ -362,10 +348,18 @@ export default function ProductionPage({ category }) {
           </p>
         </div>
         <div className="slate-grid">
-          {formats.map((format) => (
-            <article id={format.id} key={format.id} className="format-card">
+          {formats.map((format) => {
+            const carousel = format === microdramas;
+            const video = format.videos[carousel ? episode : 0];
+            return (
+            <article id={format.id} key={format.id} className="format-card" onClick={e => { if (!e.target.closest("a,button")) setSelected(video); }}>
               <div className="format-image">
-                <VideoPlayer video={format.videos.find(video => video.id === format.previewId) || format.videos[0]} loading="eager" />
+                <VideoPreview video={video} onOpen={setSelected} loading="eager" />
+                {carousel && <div className="episode-selector">
+                  <button type="button" aria-label="Previous microdrama" onClick={() => setEpisode(i => (i + format.videos.length - 1) % format.videos.length)}>‹</button>
+                  <span aria-live="polite">{video.title}</span>
+                  <button type="button" aria-label="Next microdrama" onClick={() => setEpisode(i => (i + 1) % format.videos.length)}>›</button>
+                </div>}
               </div>
               <p className="format-category studio-label">{format.category}</p>
               <h3>{format.title}</h3>
@@ -380,9 +374,9 @@ export default function ProductionPage({ category }) {
                 </a>
               )} */}
             </article>
-          ))}
+          );})}
         </div>
       </section>
-    </div>
-  );
+    </div>)}
+  </>;
 }
