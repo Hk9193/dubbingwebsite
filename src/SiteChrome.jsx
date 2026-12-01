@@ -138,7 +138,7 @@ export function SiteFooter({ page }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Book a consultation <Direction diagonal />
+            Book a consultation hello <Direction diagonal />
           </a>
         </div>
         <div className="credits-grid">
