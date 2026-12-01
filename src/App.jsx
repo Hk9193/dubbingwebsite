@@ -310,8 +310,8 @@ export default function App() {
 
             <FeatureFilm />
 
-            <section className="studio-width section-spacing intro-section" id="about">
-              <img className="intro-watermark" src={lineFaceWatermark} alt="" aria-hidden="true" />
+            <section className="studio-width section-spacing intro-section " id="about">
+              <img className="intro-watermark pt-22" src={lineFaceWatermark} alt="" aria-hidden="true" />
               <div className="section-number">01</div>
               <div className="intro-kicker">
                 <p className="eyebrow">BEYOND TRANSLATION</p>

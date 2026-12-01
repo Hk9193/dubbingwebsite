@@ -130,11 +130,11 @@
   width: min(96%, 760px);
   transform: translate(-50%, -50%) perspective(620px) rotateY(-12deg) rotateZ(-2deg);
   overflow: hidden;
-  color: rgb(255 132 69 / 32%);
-  font: 500 clamp(8px, .7vw, 12px)/1.95 "DM Mono", monospace;
+  color: rgb(255 132 69 / 50%);
+  font: 500 clamp(8px, .7vw, 12px) / 1.95 "DM Mono", monospace;
   letter-spacing: .19em;
   white-space: nowrap;
-  mask-image: radial-gradient(ellipse closest-side, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse closest-side, #000 40%, transparent 99%);
   pointer-events: none;
 }
 .footer-art-tracks span { display: block; }

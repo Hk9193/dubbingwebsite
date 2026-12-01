@@ -1183,7 +1183,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   --section-border: 1px solid var(--line);
 }
 .site-layout .studio-width {
-  width: 100%;
+  width: 90%;
   max-width: calc(var(--container) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);

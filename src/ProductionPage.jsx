@@ -326,11 +326,11 @@ export default function ProductionPage({ category }) {
                 aria-label={`Explore other videos in ${format.title}`}>
                 Explore other videos <Direction diagonal />
               </a>
-              {format.id === "advertising" && (
+              {/* {format.id === "advertising" && (
                 <a className="format-action" href={PRODUCTION + "/contact"}>
                   Discuss a campaign <Direction diagonal />
                 </a>
-              )}
+              )} */}
             </article>
           ))}
         </div>
