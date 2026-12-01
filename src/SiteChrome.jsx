@@ -1,7 +1,8 @@
+import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import tpnGoldStar from "./assets/partners/tpn-gold-star.avif";
 import logo from "./assets/digikore-studios-logo.webp";
-import { CONSULTATION, ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
+import { ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import "./chrome.css";
 export function Direction({ diagonal = false }) {
   return (
@@ -62,7 +63,7 @@ export function SiteHeader({ page }) {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
       }}
       onClick={(event) => {
-        if (event.target.closest("a")) closeMenus();
+        if (event.target.closest("a, .studio-book")) closeMenus();
       }}
     >
       <div className="studio-header-inner studio-width">
@@ -87,9 +88,9 @@ export function SiteHeader({ page }) {
           {[{ href: HOME, name: "Home" }, ...services, { href: ABOUT, name: "About Us" }].map(link => (
             <a key={link.href} href={link.href} aria-current={link.href === page ? "page" : undefined}>{link.name}</a>
           ))}
-          <a className="studio-book" href={CONSULTATION} target="_blank" rel="noopener noreferrer">
+          <DialogButton className="studio-book">
             Book a consultation <Direction />
-          </a>
+          </DialogButton>
         </nav>
       </div>
     </header>
@@ -132,14 +133,10 @@ export function SiteFooter({ page }) {
             </h2>
           </div>
           )}
-          <a
-            className="credits-brief"
-            href={CONSULTATION}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Book a consultation<Direction diagonal />
-          </a>
+          <div className="credits-actions">
+            <DialogButton className="credits-brief" kind="catalogue">Explore Details <Direction /></DialogButton>
+            <DialogButton className="credits-brief">Book a consultation <Direction /></DialogButton>
+          </div>
         </div>
         <div className="credits-grid">
           <div className="credits-brand">

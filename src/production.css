@@ -133,3 +133,18 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .gallery-videos h2 { margin: 12px 0 0; font-size: clamp(18px, 2vw, 28px); }
 .gallery-videos h2 a { display: inline-flex; align-items: center; gap: 12px; }
 .gallery-videos h2 a:hover { color: var(--orange); }
+.video-sound {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 12px;
+  border: 1px solid #ffffff70;
+  border-radius: 20px;
+  color: white;
+  background: #101010df;
+  font: 500 12px "Manrope", sans-serif;
+  pointer-events: auto;
+}
+.video-sound[aria-pressed="true"] { border-color: var(--orange); }
+.video-sound:disabled { opacity: .65; }

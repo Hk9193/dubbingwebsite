@@ -172,13 +172,71 @@ function SceneStudy() {
     </section>
   );
 }
+let youtubeApi;
+function loadYoutubeApi() {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!youtubeApi) {
+    youtubeApi = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+      script.onerror = () => {
+        youtubeApi = undefined;
+        script.remove();
+        reject(new Error("YouTube sound controls are unavailable"));
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return youtubeApi;
+}
+
 function VideoPlayer({ video, loading = "lazy" }) {
-  const src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1`;
+  const host = useRef(null);
+  const player = useRef(null);
+  const [ready, setReady] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const frame = document.createElement("iframe");
+    const container = host.current;
+    frame.title = video.title;
+    frame.loading = loading;
+    frame.tabIndex = -1;
+    frame.allow = "autoplay; encrypted-media";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=1&loop=1&playlist=${video.id}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+    container.appendChild(frame);
+    let active = true;
+    setReady(false);
+    setMuted(true);
+    loadYoutubeApi().then(YT => {
+      if (!active) return;
+      player.current = new YT.Player(frame, {
+        events: { onReady: () => { if (active) setReady(true); } },
+      });
+    }).catch(() => setReady(false));
+    return () => {
+      active = false;
+      player.current?.destroy();
+      player.current = null;
+      container.replaceChildren();
+    };
+  }, [video, loading]);
+
+  function toggleSound() {
+    if (muted) player.current.unMute();
+    else player.current.mute();
+    setMuted(!muted);
+  }
+
   return (
     <div className="production-player">
-      <iframe title={video.title} src={src} loading={loading}
-        tabIndex={-1} allow="autoplay; encrypted-media"
-        referrerPolicy="strict-origin-when-cross-origin" />
+      <div ref={host} />
+      <button className="video-sound" type="button" disabled={!ready}
+        aria-label={`Sound for ${video.title}`} aria-pressed={!muted} onClick={toggleSound}>
+        {muted ? "Sound Off" : "Sound On"}
+      </button>
     </div>
   );
 }

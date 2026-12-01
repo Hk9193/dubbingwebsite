@@ -1,3 +1,4 @@
+import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import heroFace from "./assets/ai-face-hero.png";
 import { SiteHeader, SiteFooter } from "./SiteChrome";
@@ -15,7 +16,7 @@ import localizationLineArt from "./assets/localization-line-art.jpg";
 import AboutPage from "./AboutPage";
 import HomePage from "./HomePage";
 import ProductionPage from "./ProductionPage";
-import { CONSULTATION, ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
+import { ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
 const media = import.meta.glob("./assets/dubbing/*.{mp4,webp}", { eager: true, import: "default", query: "?url" });
 const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
 const dubbingHero = dubbingAsset("hero.webp");
@@ -374,14 +375,9 @@ export default function App() {
                   Break global distribution barriers with seamless AI dubbing and natural lip-sync
                   that sounds completely authentic to native audiences everywhere.
                 </p>
-                <a
-                  className="button-primary"
-                  href={CONSULTATION}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <DialogButton className="button-primary">
                   Book a consultation <ArrowIcon />
-                </a>
+                </DialogButton>
               </div>
             </section>
           </>
