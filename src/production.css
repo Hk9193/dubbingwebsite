@@ -134,11 +134,11 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 
 .gallery-videos h2 button { display: inline-flex; align-items: center; gap: 12px; }
 .preview-open { position: absolute; inset: 0; cursor: pointer; }
-.preview-open span, .episode-selector { background: #101010df; color: white; border-radius: 8px; }
+/* .preview-open span, .episode-selector { background: #101010df; color: white; border-radius: 8px; } */
 .preview-open span { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 38px; height: 38px; font-size: 23px; }
 .preview-open:focus-visible { outline: 2px solid var(--orange); outline-offset: -3px; }
-.episode-selector { position: absolute; bottom: 10px; left: 10px; display: flex; align-items: center; gap: 4px; font-size: 12px; }
-.episode-selector button { width: 32px; height: 36px; font-size: 22px; }
+/* .episode-selector { position: absolute; bottom: 10px; left: 10px; display: flex; align-items: center; gap: 4px; font-size: 12px; }
+.episode-selector button { width: 32px; height: 36px; font-size: 22px; } */
 .film-dialog { position: fixed; inset: 0; margin: auto; width: min(96vw, 1050px, 145dvh); padding: 0; border: 1px solid #333; border-radius: 12px; color: white; background: #101010; }
 .film-dialog::backdrop { background: #000c; }
 .film-dialog header { display: flex; align-items: center; gap: 12px; padding: 8px 14px; }
