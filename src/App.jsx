@@ -343,8 +343,7 @@ export default function App() {
                     <em>A new language.</em>
                   </h2>
                   <p>
-                    Explore sample layouts for localized content across different formats. The
-                    supplied demo is shared across these previews.
+                    We dubbed these scenes in multiple languages for demonstration only. All rights to the original scenes belong to their respective owners.
                   </p>
                 </div>
                 <div className="showcase-grid">
