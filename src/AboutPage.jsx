@@ -4,7 +4,7 @@ import emilio from "./assets/studio/emilio-hernandez.webp";
 import mohit from "./assets/studio/mohit-salunke.webp";
 import satyajeet from "./assets/studio/satyajeet-kumar.webp";
 import parag from "./assets/studio/parag-patil.webp";
-import vedant from "./assets/studio/vedant-shimpi.png";
+import vedant from "./assets/studio/vedant-shimpi.webp";
 import "./about.css";
 
 const founderProfile = {

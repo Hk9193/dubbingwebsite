@@ -17,6 +17,6 @@ try {
   $rect = [Drawing.Rectangle]::new([int]($w * 0.029), [int]($h * 0.005), [int]($w * 0.86), [int]($h * 0.36))
   $portrait = $image.Clone($rect, $image.PixelFormat)
   try {
-    $portrait.Save((Join-Path $PSScriptRoot '../src/assets/studio/vedant-shimpi.png'), [Drawing.Imaging.ImageFormat]::Png)
+    $portrait.Save((Join-Path $PSScriptRoot '../src/assets/studio/vedant-shimpi.webp'), [Drawing.Imaging.ImageFormat]::Webp)
   } finally { $portrait.Dispose() }
 } finally { $image.Dispose() }
