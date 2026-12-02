@@ -788,11 +788,11 @@ em {
 .dubbing-equation-heading {
   margin: clamp(58px, 7vw, 100px) 0 0;
   color: #fff;
-  font: 500 clamp(32px, 4vw, 58px)/1.08 "Manrope", sans-serif;
+  font: 500 clamp(32px, 4vw, 73px)/1.08 "Manrope",sans-serif;
   letter-spacing: -.05em;
 }
 .dubbing-equation-heading em {
-  color: #ff9168;
+  color: #ff5c24;
   font: italic 500 1em/1.04 "Playfair Display", serif;
   letter-spacing: -.055em;
 }

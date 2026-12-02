@@ -424,7 +424,7 @@ export default function App() {
                   ))}
                 </div>
                 <h2 className="dubbing-equation-heading">
-                  Real Human Voice Sync with <em>lip-sync.</em>
+                  Experience Natural Human Voice Acting with  <em> Flawless lip-sync.</em>
                 </h2>
                 <section className="dubbing-equation" aria-label="Dubbing workflow comparison">
                   <DubbingStage stage={dubbingStages[0]} />
