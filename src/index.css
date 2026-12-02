@@ -785,6 +785,18 @@ em {
   width: 20px;
   color: var(--orange);
 }
+.dubbing-equation-heading {
+  margin: clamp(58px, 7vw, 100px) 0 0;
+  color: #fff;
+  font: 500 clamp(32px, 4vw, 58px)/1.08 "Manrope", sans-serif;
+  letter-spacing: -.05em;
+}
+.dubbing-equation-heading em {
+  color: #ff9168;
+  font: italic 500 1em/1.04 "Playfair Display", serif;
+  letter-spacing: -.055em;
+}
+.dubbing-footer-divider { border-top: 1px solid rgba(255, 255, 255, 0.12); }
 
 .cta-section {
   @apply relative;
@@ -1280,6 +1292,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   gap: clamp(8px, 1vw, 18px);
   margin-block: clamp(40px, 6vw, 88px);
 }
+.dubbing-equation-heading + .dubbing-equation { margin-top: clamp(24px, 3vw, 42px); }
 .dubbing-stage { min-width: 0; padding: clamp(12px, 1.25vw, 22px); background: #111; border: 1px solid #34312e; border-radius: 0px; }
 .dubbing-stage:last-child { border-color: #9c593e; box-shadow: 0 0 27px #ff916813; }
 .stage-badge { color: #ddd7cf; font: 500 11px/1.5 "DM Mono", monospace; letter-spacing: .08em; margin-bottom: 12px; }

@@ -297,7 +297,9 @@ function FilmDialog({ video, onClose }) {
 function VideoGallery({ format, onOpen }) {
   return (
     <section className="studio-width section-spacing production-gallery">
-      <a className="format-action" href={PRODUCTION + "/" + format.id}>Back to production slate</a>
+      <a className="format-action back-to-slate" href={PRODUCTION + "/" + format.id}>
+        <span aria-hidden="true">←</span> Back to production slate
+      </a>
       <h1 className="film-heading">{format.title}</h1>
       <div className="gallery-videos">
         {format.videos.map(video => (
@@ -390,7 +392,7 @@ export default function ProductionPage({ category }) {
             const video = format.videos[carousel ? episode : 0];
             return (
             <article id={format.id} key={format.id} className="format-card" onClick={e => { if (!e.target.closest("a,button")) setSelected(video); }}>
-              <div className={`format-image${carousel ? " format-image-vertical" : ""}`}>
+              <div className={`format-image${carousel ? " format-image-vertical format-image-slate-microdrama" : ""}`}>
                 <VideoPreview video={video} onOpen={setSelected} loading="eager" vertical={carousel} />
                 {carousel && <div className="episode-selector">
                   <button type="button" aria-label="Previous microdrama" onClick={() => setEpisode(i => (i + format.videos.length - 1) % format.videos.length)}>‹</button>

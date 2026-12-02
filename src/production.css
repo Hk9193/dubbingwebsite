@@ -52,6 +52,7 @@
 .format-card:first-child, .format-card:last-child { grid-column: span 7; }
 .format-image { border: none; border-radius: 0; @apply relative; margin: 0; height: clamp(210px, 23.5vw, 370px); background: #241f1c; @apply overflow-hidden; }
 .format-image-vertical { height: auto; aspect-ratio: 9 / 16; }
+.format-image.format-image-slate-microdrama { height: clamp(210px, 23.5vw, 370px); aspect-ratio: auto; }
 .format-image > img { @apply w-full h-full object-cover block; }
 .format-image figcaption { @apply absolute; left: 12px; bottom: 12px; padding: 4px 8px; color: #fff; background: #151310d9; font: 400 10px/1.45 'DM Mono',monospace; }
 .format-category { margin-top: 23px; color: var(--orange); font-size: 10px; }
@@ -78,6 +79,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
   .film-hero-image { object-position: 66% center; }
   .format-card, .format-card:first-child, .format-card:last-child { grid-column: span 6; }
   .format-image { height: clamp(180px, 28vw, 245px); }
+  .format-image.format-image-slate-microdrama { height: clamp(180px, 28vw, 245px); aspect-ratio: auto; }
 }
 @media (max-width: 600px) {
   .film-hero { min-height: 690px; min-height: max(680px, 91svh); @apply items-end; padding: 246px 0 91px; }
@@ -97,6 +99,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
   .slate-grid { grid-template-columns: 1fr; }
   .format-card, .format-card:first-child, .format-card:last-child { grid-column: 1; }
   .format-image { height: auto; aspect-ratio: 1.62; }
+  .format-image.format-image-slate-microdrama { height: auto; aspect-ratio: 1.62; }
   .format-category { margin-top: 17px; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -137,6 +140,7 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 .format-card > .format-action { display: flex; }
 .production-gallery { background: var(--ink); color: var(--ivory); }
 .production-gallery > .format-action { margin: 0 0 24px; }
+.production-gallery > .back-to-slate { display: inline-flex; align-items: center; gap: 8px; }
 .gallery-videos {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
   gap: clamp(28px, 4vw, 64px); margin-top: 36px;
