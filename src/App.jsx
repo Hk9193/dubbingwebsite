@@ -2,7 +2,7 @@ import { activateVideo } from "./playback";
 import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import heroFace from "./assets/ai-face-hero.png";
-import { SiteHeader, SiteFooter } from "./SiteChrome";
+import { SiteHeader, SiteFooter, ConsultationCta } from "./SiteChrome";
 import horrorVideo from "./assets/dubbing/films/horror.MOV";
 import horrorPoster from "./assets/dubbing/films/horror.webp";
 import loneStarVideo from "./assets/dubbing/films/lone-star.MOV";
@@ -352,9 +352,6 @@ export default function App() {
               <div className="service-list">
                 <article className="service-item">
                   <span className="service-num">01</span>
-                  <div className="service-icon">
-                    <SoundIcon />
-                  </div>
                   <div>
                     <h3>Lip sync to your human dub</h3>
                     <p>
@@ -362,11 +359,9 @@ export default function App() {
                       performance.
                     </p>
                   </div>
-                  <ArrowIcon />
                 </article>
                 <article className="service-item">
                   <span className="service-num">02</span>
-                  <div className="service-icon service-icon-face">AI</div>
                   <div>
                     <h3>Full AI lip sync dub</h3>
                     <p>
@@ -374,7 +369,6 @@ export default function App() {
                       lips to it.
                     </p>
                   </div>
-                  <ArrowIcon />
                 </article>
               </div>
             </section>
@@ -424,7 +418,9 @@ export default function App() {
                   ))}
                 </div>
                 <h2 className="dubbing-equation-heading">
-                  Experience Natural Human Voice Acting with  <em> Flawless lip-sync.</em>
+                  Experience Natural Human Voice Acting with
+                  <br />
+                  <em>Flawless lip-sync.</em>
                 </h2>
                 <section className="dubbing-equation" aria-label="Dubbing workflow comparison">
                   <DubbingStage stage={dubbingStages[0]} />
@@ -465,6 +461,7 @@ export default function App() {
         )}
       </main>
       {page === DUBBING && <div className="studio-width dubbing-footer-divider" aria-hidden="true" />}
+      {(page === HOME || page === ABOUT || (page === PRODUCTION && hash === PRODUCTION)) && <ConsultationCta />}
       <SiteFooter page={page} />
     </>
   );

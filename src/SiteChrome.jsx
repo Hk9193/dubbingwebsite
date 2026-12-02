@@ -96,6 +96,18 @@ export function SiteHeader({ page }) {
     </header>
   );
 }
+export function ConsultationCta() {
+  return (
+    <section className="pre-footer-cta" aria-label="Consultation call to action">
+      <div className="studio-width">
+        <p>Ready to bring your next story to global audiences?</p>
+        <DialogButton className="button-primary">
+          BOOK A CONSULTATION <Direction />
+        </DialogButton>
+      </div>
+    </section>
+  );
+}
 function DubbingFooterArt() {
   const tracks = [
     "SPEAK · VOICE · DUB · LOCALIZE · SYNC",

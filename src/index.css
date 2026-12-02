@@ -574,7 +574,7 @@ em {
 }
 .service-item {
   @apply grid;
-  grid-template-columns: 34px 58px 1fr 26px;
+  grid-template-columns: 34px minmax(0, 1fr);
   gap: 23px;
   @apply items-center;
   min-height: 180px;
@@ -628,10 +628,6 @@ em {
     color 0.3s,
     transform 0.3s;
 }
-.service-item:hover > svg {
-  color: var(--orange);
-  transform: translateX(4px);
-}
 
 .examples-section {
   background: #050505;
@@ -683,9 +679,6 @@ em {
   transition: border-color 0.35s;
   @apply pointer-events-none;
 }
-.showcase-tile:hover .showcase-media::after {
-  border-color: color-mix(in srgb, var(--orange) 72%, transparent);
-}
 .showcase-media video {
   @apply w-full;
   @apply h-full;
@@ -700,10 +693,6 @@ em {
 }
 .showcase-tile:nth-child(3n) .showcase-media video {
   object-position: 82% center;
-}
-.showcase-tile:hover .showcase-media video {
-  filter: saturate(0.68) contrast(1.08) brightness(0.82);
-  transform: scale(1.025);
 }
 .showcase-play {
   @apply absolute;
@@ -788,15 +777,30 @@ em {
 .dubbing-equation-heading {
   margin: clamp(58px, 7vw, 100px) 0 0;
   color: #fff;
-  font: 500 clamp(32px, 4vw, 73px)/1.08 "Manrope",sans-serif;
+  font: 300 clamp(46px, 5.4vw, 78px)/1.05 "Manrope", sans-serif;
   letter-spacing: -.05em;
 }
 .dubbing-equation-heading em {
-  color: #ff5c24;
+  display: block;
+  color: #ff9168;
   font: italic 500 1em/1.04 "Playfair Display", serif;
   letter-spacing: -.055em;
 }
 .dubbing-footer-divider { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.pre-footer-cta {
+  padding: clamp(88px, 10vw, 150px) 0;
+  text-align: center;
+  background: #050505;
+}
+.pre-footer-cta .studio-width { display: grid; justify-items: center; gap: 28px; }
+.pre-footer-cta p {
+  max-width: 720px;
+  margin: 0;
+  color: #fff;
+  font: 300 clamp(32px, 4.4vw, 60px)/1.08 "Manrope", sans-serif;
+  letter-spacing: -.055em;
+}
+.pre-footer-cta .button-primary { min-height: 52px; padding: 0 24px; }
 
 .cta-section {
   @apply relative;
@@ -1034,16 +1038,9 @@ em {
     padding: 95px 0;
   }
   .service-item {
-    grid-template-columns: 24px 45px 1fr;
+    grid-template-columns: 24px minmax(0, 1fr);
     gap: 12px;
     min-height: 210px;
-  }
-  .service-item > svg {
-    @apply hidden;
-  }
-  .service-icon {
-    width: 42px;
-    height: 42px;
   }
   .service-item h3 {
     font-size: 20px;
@@ -1124,7 +1121,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .hero-stat span { color: #aaa9a5; }
 .services-section { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(35px,6vw,100px); min-height: 0; padding-block: clamp(85px,10vw,140px); }
 .services-heading h2 { font-size: clamp(44px,4.7vw,70px); }
-.service-item { padding: 24px 0; grid-template-columns: 30px 52px minmax(0,1fr) 24px; gap: clamp(10px,1.4vw,23px); transition: background .3s; min-height: 160px; }
+.service-item { padding: 24px 0; grid-template-columns: 30px minmax(0,1fr); gap: clamp(10px,1.4vw,23px); transition: background .3s; min-height: 160px; }
 .service-item:hover { padding: 24px 0; }
 .service-num { align-self: center; margin: 0; }
 .service-item h3 { line-height: 1.25; margin-bottom: 10px; }
@@ -1169,7 +1166,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   .service-title { font-size: clamp(39px,10.8vw,62px); line-height: 1.08; }
   .hero-intro { max-width: 100%; }
   .button-primary { max-width: 100%; gap: 10px; padding: 0 18px; text-align: center; }
-  .service-item { grid-template-columns: 22px 42px minmax(0,1fr); gap: 12px; min-height: 0; }
+  .service-item { grid-template-columns: 22px minmax(0,1fr); gap: 12px; min-height: 0; }
   .feature-film { min-height: 500px; height: 72svh; }
   .feature-film-copy { bottom: 105px; }
   .feature-film-copy h2 { font-size: clamp(40px,10vw,60px); }
@@ -1243,6 +1240,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   border-top: var(--section-border);
 }
 .site-layout .service-item { border-bottom: var(--section-border); }
+.site-layout .services-section { margin-bottom: clamp(48px, 7vw, 100px); }
+.site-layout .feature-film { margin-bottom: clamp(48px, 7vw, 100px); }
+.site-layout .intro-section + .examples-section { border-top: 0; }
+.site-layout .intro-section + .examples-section > .studio-width {
+  border-top: 1px solid var(--line);
+  padding-top: var(--section-space);
+}
 .site-layout + .studio-footer :is(.credits-intro, .credits-colophon) { border-color: var(--line); }
 @media (max-width: 700px) {
   .site-layout .page-hero { padding-top: clamp(140px, 23svh, 205px); }

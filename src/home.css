@@ -30,7 +30,7 @@
  .home-section-heading h2 { max-width:12ch; }
 }
 
-.client-marquee { position: relative; padding-block: clamp(46px, 5vw, 78px); background: #000; }
+.client-marquee { position: relative; padding-block: clamp(48px, 5vw, 72px); background: #000; }
 .client-window {
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
@@ -41,7 +41,7 @@
   display: flex; align-items: center; justify-content: space-around; flex: none;
   gap: 72px; min-width: 100vw; padding: 0 36px; margin: 0; list-style: none;
 }
-.client-group img { display: block; height: 36px; width: auto; object-fit: contain; }
+.client-group img { display: block; height: 28px; width: auto; object-fit: contain; }
 .client-toggle {
   position: absolute; right: var(--gutter); bottom: 3px; width: 32px; height: 32px;
   border: 0; background: transparent; color: #aaa; font-size: 15px; cursor: pointer;
