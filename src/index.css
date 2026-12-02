@@ -1306,7 +1306,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .showcase-tile-5 .showcase-media,
 .showcase-tile-6 .showcase-media {
   aspect-ratio: 16 / 9;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
   background: black;
 }
 .showcase-tile-5 .showcase-media video,
