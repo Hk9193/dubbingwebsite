@@ -194,12 +194,14 @@ function loadYoutubeApi() {
 
 const embedBase = "https://www.youtube-nocookie.com/embed/";
 
-function VideoPreview({ video, onOpen, loading = "lazy" }) {
+function VideoPreview({ video, onOpen, loading = "lazy", vertical = false }) {
+  const [loaded, setLoaded] = useState(false);
   return (
-    <div className="production-player">
+    <div className={`production-player${vertical ? " production-player-vertical" : ""}${loaded ? " is-loaded" : ""}`}>
       <iframe src={embedBase + video.id + "?autoplay=1&mute=1&loop=1&playlist=" + video.id
         + "&playsinline=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0&disablekb=1"}
         title={video.title + " silent preview"} aria-hidden="true" tabIndex={-1} loading={loading}
+        onLoad={() => setLoaded(true)}
         allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" />
       <button type="button" className="preview-open" aria-haspopup="dialog"
         aria-label={"Watch " + video.title} onClick={() => onOpen(video)}>
@@ -214,6 +216,7 @@ function FilmDialog({ video, onClose }) {
   const host = useRef(null);
   const player = useRef(null);
   const [ready, setReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
 
   useEffect(() => {
@@ -227,7 +230,7 @@ function FilmDialog({ video, onClose }) {
     frame.allow = "autoplay; encrypted-media; fullscreen";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = embedBase + video.id + "?autoplay=1&mute=0&controls=1&rel=0&playsinline=1&enablejsapi=1&origin="
+    frame.src = embedBase + video.id + "?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1&origin="
       + encodeURIComponent(window.location.origin);
     container.appendChild(frame);
     const close = () => element.close();
@@ -241,6 +244,10 @@ function FilmDialog({ video, onClose }) {
           setMuted(target.isMuted());
           setReady(true);
         },
+        onStateChange: ({ data }) => {
+          if (!active) return;
+          setPlaying(data === YT.PlayerState.PLAYING);
+        },
       } });
     }).catch(() => {});
     return () => {
@@ -253,7 +260,14 @@ function FilmDialog({ video, onClose }) {
     };
   }, [video]);
 
+  function togglePlayback() {
+    if (!player.current) return;
+    if (playing) player.current.pauseVideo();
+    else player.current.playVideo();
+  }
+
   function toggleSound() {
+    if (!player.current) return;
     const next = !player.current.isMuted();
     if (next) player.current.mute();
     else player.current.unMute();
@@ -265,7 +279,14 @@ function FilmDialog({ video, onClose }) {
       onClose={onClose} onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}>
       <header>
         <h2 id="film-dialog-title">{video.title}</h2>
-        <button type="button" disabled={!ready} onClick={toggleSound}>{muted ? "Unmute" : "Mute"}</button>
+        <button type="button" className="film-dialog-control" disabled={!ready} onClick={togglePlayback}
+          aria-label={playing ? "Pause video" : "Play video"}>
+          {playing ? <PauseIcon /> : <PlayIcon />}
+        </button>
+        <button type="button" className="film-dialog-control" disabled={!ready} onClick={toggleSound}
+          aria-label={muted ? "Unmute video" : "Mute video"}>
+          {muted ? <MutedIcon /> : <SoundIcon />}
+        </button>
         <button type="button" autoFocus aria-label="Close video" onClick={() => dialog.current.close()}>×</button>
       </header>
       <div className="film-dialog-screen" ref={host} />
@@ -281,13 +302,29 @@ function VideoGallery({ format, onOpen }) {
       <div className="gallery-videos">
         {format.videos.map(video => (
           <article key={video.id}>
-            <VideoPreview video={video} onOpen={onOpen} />
+            <VideoPreview video={video} onOpen={onOpen} vertical={format.id === "microdramas"} />
             <h2><button type="button" onClick={() => onOpen(video)}>{video.title} <Direction diagonal /></button></h2>
           </article>
         ))}
       </div>
     </section>
   );
+}
+
+function PlayIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 8 5-8 5V7Z" /></svg>;
+}
+
+function PauseIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h3v12H7zm7 0h3v12h-3z" /></svg>;
+}
+
+function SoundIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm4.5 5a3 3 0 0 1 0 4m2.5-7a7 7 0 0 1 0 10" /></svg>;
+}
+
+function MutedIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5 6 4 4m0-4-4 4" /></svg>;
 }
 
 export default function ProductionPage({ category }) {
@@ -353,8 +390,8 @@ export default function ProductionPage({ category }) {
             const video = format.videos[carousel ? episode : 0];
             return (
             <article id={format.id} key={format.id} className="format-card" onClick={e => { if (!e.target.closest("a,button")) setSelected(video); }}>
-              <div className="format-image">
-                <VideoPreview video={video} onOpen={setSelected} loading="eager" />
+              <div className={`format-image${carousel ? " format-image-vertical" : ""}`}>
+                <VideoPreview video={video} onOpen={setSelected} loading="eager" vertical={carousel} />
                 {carousel && <div className="episode-selector">
                   <button type="button" aria-label="Previous microdrama" onClick={() => setEpisode(i => (i + format.videos.length - 1) % format.videos.length)}>‹</button>
                   <span aria-live="polite">{video.title}</span>

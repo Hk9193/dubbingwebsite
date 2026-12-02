@@ -48,9 +48,10 @@
 .slate-heading .film-kicker { color: var(--orange); }
 .slate-heading > p, .format-description { color: #bcb9b0; }
 .slate-grid { @apply grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: clamp(45px, 5vw, 78px) clamp(20px, 3vw, 48px); }
-.format-card { grid-column: span 5; @apply min-w-0; scroll-margin-top: var(--header-height); border-top: 1px solid #4a463e; padding-top: 15px; }
+.format-card { grid-column: span 5; @apply min-w-0; scroll-margin-top: var(--header-height); border: none; border-radius: 0; padding-top: 15px; }
 .format-card:first-child, .format-card:last-child { grid-column: span 7; }
-.format-image { border-radius: 10px; @apply relative; margin: 0; height: clamp(210px, 23.5vw, 370px); background: #241f1c; @apply overflow-hidden; }
+.format-image { border: none; border-radius: 0; @apply relative; margin: 0; height: clamp(210px, 23.5vw, 370px); background: #241f1c; @apply overflow-hidden; }
+.format-image-vertical { height: auto; aspect-ratio: 9 / 16; }
 .format-image > img { @apply w-full h-full object-cover block; }
 .format-image figcaption { @apply absolute; left: 12px; bottom: 12px; padding: 4px 8px; color: #fff; background: #151310d9; font: 400 10px/1.45 'DM Mono',monospace; }
 .format-category { margin-top: 23px; color: var(--orange); font-size: 10px; }
@@ -109,8 +110,20 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
   width: 100%;
   height: 100%;
   background: #000;
-  border-radius: 10px;
+  border: none;
+  border-radius: 0;
 }
+.production-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+.production-player.is-loaded::after { opacity: 0; }
 .production-player iframe {
   position: absolute;
   inset: 0;
@@ -128,22 +141,25 @@ summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
   gap: clamp(28px, 4vw, 64px); margin-top: 36px;
 }
-.gallery-videos article { min-width: 0; }
+.gallery-videos article { min-width: 0; border: none; border-radius: 0; }
 .gallery-videos .production-player { height: auto; aspect-ratio: 16/9; }
+.gallery-videos .production-player-vertical { aspect-ratio: 9 / 16; }
 .gallery-videos h2 { margin: 12px 0 0; font-size: clamp(18px, 2vw, 28px); }
 
 .gallery-videos h2 button { display: inline-flex; align-items: center; gap: 12px; }
-.preview-open { position: absolute; inset: 0; cursor: pointer; }
+.preview-open { position: absolute; inset: 0; z-index: 2; cursor: pointer; border: 0; background: transparent; }
 /* .preview-open span, .episode-selector { background: #101010df; color: white; border-radius: 8px; } */
-.preview-open span { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 38px; height: 38px; font-size: 23px; }
+.preview-open span { display: none; }
 .preview-open:focus-visible { outline: 2px solid var(--orange); outline-offset: -3px; }
 /* .episode-selector { position: absolute; bottom: 10px; left: 10px; display: flex; align-items: center; gap: 4px; font-size: 12px; }
 .episode-selector button { width: 32px; height: 36px; font-size: 22px; } */
-.film-dialog { position: fixed; inset: 0; margin: auto; width: min(96vw, 1050px, 145dvh); padding: 0; border: 1px solid #333; border-radius: 12px; color: white; background: #101010; }
+.film-dialog { position: fixed; inset: 0; margin: auto; width: min(96vw, 1050px, 145dvh); padding: 0; border: none; border-radius: 0; color: white; background: #101010; }
 .film-dialog::backdrop { background: #000c; }
 .film-dialog header { display: flex; align-items: center; gap: 12px; padding: 8px 14px; }
 .film-dialog h2 { margin-right: auto; }
 .film-dialog button { min-height: 44px; min-width: 44px; }
+.film-dialog-control { display: grid; place-items: center; border: 0; background: transparent; color: white; }
+.film-dialog-control svg { width: 20px; height: 20px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
 .film-dialog button:last-child { font-size: 26px; }
-.film-dialog-screen { aspect-ratio: 16/9; background: black; }
+.film-dialog-screen { aspect-ratio: 16/9; background: black; border: none; border-radius: 0; }
 .film-dialog-screen iframe { width: 100%; height: 100%; border: 0; }
