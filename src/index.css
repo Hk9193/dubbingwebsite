@@ -756,6 +756,32 @@ em {
   background: var(--orange);
   box-shadow: 0 0 9px color-mix(in srgb, var(--orange) 80%, transparent);
 }
+.showcase-language-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+}
+.language-segment {
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: #8e8d89;
+  font: 400 10px/1 "DM Mono";
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    color 0.25s;
+}
+.language-segment:hover,
+.language-segment.is-active {
+  border-color: var(--orange);
+  background: color-mix(in srgb, var(--orange) 16%, transparent);
+  color: #fff;
+}
 .showcase-footer {
   @apply flex;
   @apply items-center;

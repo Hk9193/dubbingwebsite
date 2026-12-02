@@ -30,7 +30,19 @@ const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
 const dubbingHero = dubbingAsset("hero.webp");
 const showcaseVideos = [
   { title: "Horror", src: horrorVideo, poster: horrorPoster, language: "English → Hindi → French → German" },
-  { title: "3D Animated", src: dubbingAsset("brand-story.mp4"), poster: dubbingAsset("brand-story.webp"), language: "English → French → Japanese → Korean → Vietnamese" },
+  {
+    title: "3D Animated",
+    src: dubbingAsset("brand-story.mp4"),
+    poster: dubbingAsset("brand-story.webp"),
+    language: "English → French → Japanese → Korean → Vietnamese",
+    segments: [
+      { label: "English", start: 0.0, end: 7.8 },
+      { label: "French", start: 7.8, end: 15.7 },
+      { label: "Japanese", start: 15.7, end: 23.6 },
+      { label: "Korean", start: 23.6, end: 31.4 },
+      { label: "Vietnamese", start: 31.4, end: 39.23 },
+    ],
+  },
   { title: "Inverted Angle ", src: loneStarVideo, poster: loneStarPoster, language: "English → French" },
   { title: "Continuous Monologue", src: strangerVideo, poster: strangerPoster, language: "English → French → Japanese → Korean → Spanish" },
   { title: "Orbital Glory", src: orbitVideo, poster: orbitPoster, language: "English • Hindi • Bengali • Spanish • French • Arabic • Indonesian • Mandarin • Portuguese • Russian" },
@@ -56,11 +68,31 @@ function PlayIcon() {
     </svg>
   );
 }
-function VideoTile({ index, title, language, src = demoVideo, poster = heroFace }) {
+function VideoTile({ index, title, language, segments, src = demoVideo, poster = heroFace }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
+  const [activeSegment, setActiveSegment] = useState(null);
   const playVideo = () => {
+    setActiveSegment(null);
     void videoRef.current?.play().catch(() => setPlaying(false));
+  };
+  const playSegment = (segment) => {
+    const video = videoRef.current;
+    if (!video) return;
+    document.querySelectorAll("video").forEach((otherVideo) => {
+      if (otherVideo !== video) otherVideo.pause();
+    });
+    setActiveSegment(segment);
+    video.currentTime = segment.start;
+    void video.play().catch(() => setPlaying(false));
+  };
+  const handleTimeUpdate = (event) => {
+    if (!activeSegment) return;
+    const video = event.currentTarget;
+    if (video.currentTime >= activeSegment.end - 0.05) {
+      video.pause();
+      video.currentTime = activeSegment.end;
+    }
   };
   return (
     <article className={`showcase-tile showcase-tile-${index + 1}`}>
@@ -72,6 +104,7 @@ function VideoTile({ index, title, language, src = demoVideo, poster = heroFace 
           controlsList="nodownload noplaybackrate"
           disablePictureInPicture
           onContextMenu={event => event.preventDefault()}
+          onTimeUpdate={handleTimeUpdate}
           onPlay={event => {
             if (!event.currentTarget.paused) {
               activateVideo(event.currentTarget);
@@ -102,9 +135,25 @@ function VideoTile({ index, title, language, src = demoVideo, poster = heroFace 
       </div>
       <div className="showcase-info">
         <h3>{title}</h3>
-        <p>
-          <span /> {language}
-        </p>
+        {segments ? (
+          <div className="showcase-language-buttons" aria-label={`${title} language segments`}>
+            {segments.map((segment) => (
+              <button
+                className={`language-segment${activeSegment?.label === segment.label ? " is-active" : ""}`}
+                type="button"
+                key={segment.label}
+                onClick={() => playSegment(segment)}
+                aria-pressed={activeSegment?.label === segment.label}
+              >
+                {segment.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p>
+            <span /> {language}
+          </p>
+        )}
       </div>
     </article>
   );
