@@ -96,7 +96,7 @@ const showcaseVideos = [
   {
     title: "OTT Show",
     src: dubbingAsset("ott.mp4"),
-    poster: heroFace,
+    poster: null,
     language: "Hindi • Telugu • Tamil • Malayalam • Kannada",
     segments: [
       { label: "Hindi", start: 0.0, end: 20.2 },
