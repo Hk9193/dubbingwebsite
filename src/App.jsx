@@ -21,6 +21,7 @@ import demoVideo from "./assets/digikore-showcase.mp4";
 import lineFaceWatermark from "./assets/line-face-watermark.png";
 import localizationLineArt from "./assets/localization-line-art.jpg";
 import AboutPage from "./AboutPage";
+import ClientMarquee from "./ClientMarquee";
 import HomePage from "./HomePage";
 import ProductionPage from "./ProductionPage";
 import { ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
@@ -462,6 +463,7 @@ export default function App() {
       </main>
       {page === DUBBING && <div className="studio-width dubbing-footer-divider" aria-hidden="true" />}
       {(page === HOME || page === ABOUT || (page === PRODUCTION && hash === PRODUCTION)) && <ConsultationCta />}
+      {page === HOME && <ClientMarquee />}
       <SiteFooter page={page} />
     </>
   );

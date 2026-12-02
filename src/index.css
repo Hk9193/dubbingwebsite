@@ -574,7 +574,7 @@ em {
 }
 .service-item {
   @apply grid;
-  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-columns: 44px minmax(0, 1fr);
   gap: 23px;
   @apply items-center;
   min-height: 180px;
@@ -588,10 +588,16 @@ em {
   padding: 0 12px;
 }
 .service-num {
-  align-self: start;
-  margin-top: 34px;
-  color: #666;
-  font: 400 9px "DM Mono";
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  color: rgba(255, 255, 255, 0.88);
+  font: 400 13px/1 "DM Mono";
 }
 .service-icon {
   @apply grid;
@@ -1038,7 +1044,7 @@ em {
     padding: 95px 0;
   }
   .service-item {
-    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 12px;
     min-height: 210px;
   }
@@ -1121,7 +1127,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .hero-stat span { color: #aaa9a5; }
 .services-section { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(35px,6vw,100px); min-height: 0; padding-block: clamp(85px,10vw,140px); }
 .services-heading h2 { font-size: clamp(44px,4.7vw,70px); }
-.service-item { padding: 24px 0; grid-template-columns: 30px minmax(0,1fr); gap: clamp(10px,1.4vw,23px); transition: background .3s; min-height: 160px; }
+.service-item { padding: 24px 0; grid-template-columns: 44px minmax(0,1fr); gap: clamp(10px,1.4vw,23px); transition: background .3s; min-height: 160px; }
 .service-item:hover { padding: 24px 0; }
 .service-num { align-self: center; margin: 0; }
 .service-item h3 { line-height: 1.25; margin-bottom: 10px; }
@@ -1166,7 +1172,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   .service-title { font-size: clamp(39px,10.8vw,62px); line-height: 1.08; }
   .hero-intro { max-width: 100%; }
   .button-primary { max-width: 100%; gap: 10px; padding: 0 18px; text-align: center; }
-  .service-item { grid-template-columns: 22px minmax(0,1fr); gap: 12px; min-height: 0; }
+  .service-item { grid-template-columns: 44px minmax(0,1fr); gap: 12px; min-height: 0; }
   .feature-film { min-height: 500px; height: 72svh; }
   .feature-film-copy { bottom: 105px; }
   .feature-film-copy h2 { font-size: clamp(40px,10vw,60px); }

@@ -1,4 +1,3 @@
-import ClientMarquee from "./ClientMarquee";
 import { Direction } from "./SiteChrome";
 import { HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import threshold from "./assets/production/threshold.webp";
@@ -36,6 +35,5 @@ export default function HomePage() {
         </div>
       </div>
     </section>
-    <ClientMarquee />
   </div>;
 }
