@@ -1292,7 +1292,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .stage-controls button:hover { border-color: #ff9168; }
 .dubbing-stage h3 { font-size: clamp(18px, 1.6vw, 26px); line-height: 1.25; }
 .stage-caption { margin-top: 8px; color: #bfbcb8; line-height: 1.55; font-size: 14px; }
-.stage-operator { color: #a7a09a; text-align: center; font-size: 24px; }
+.stage-operator { color: #a7a09a; text-align: center; font-size: 50px; }
 .stage-equals, .dubbing-stage:last-child .stage-badge { color: #ff9168; }
 @media (max-width: 800px) {
   .dubbing-equation { grid-template-columns: minmax(0,1fr); justify-items: center; }
