@@ -93,6 +93,19 @@ const showcaseVideos = [
       { label: "Russian", start: 65.2, end: 73.2 },
     ],
   },
+  {
+    title: "OTT Show",
+    src: dubbingAsset("ott.mp4"),
+    poster: heroFace,
+    language: "Hindi • Telugu • Tamil • Malayalam • Kannada",
+    segments: [
+      { label: "Hindi", start: 0.0, end: 20.2 },
+      { label: "Telugu", start: 20.2, end: 38.8 },
+      { label: "Tamil", start: 38.8, end: 57.4 },
+      { label: "Malayalam", start: 57.4, end: 75.4 },
+      { label: "Kannada", start: 75.4, end: 94.53 },
+    ],
+  },
 ];
 function ArrowIcon() {
   return (

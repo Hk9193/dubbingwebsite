@@ -1316,11 +1316,28 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   .feature-film-sound { right: auto; left: var(--page-edge); }
 }
 
-.showcase-grid > .showcase-tile-5 { grid-column: 1 / -1; }
-.showcase-tile-5 .showcase-media { aspect-ratio: 2.45; background: black; }
-.showcase-tile-5 .showcase-media video { object-fit: contain; }
-.showcase-tile-5 .showcase-info { flex-wrap: wrap; }
-.showcase-tile-5 .showcase-info p { white-space: normal; }
+.showcase-grid > .showcase-tile-5 { grid-column: span 8; }
+.showcase-grid > .showcase-tile-6 { grid-column: span 4; }
+.showcase-tile-5 .showcase-media,
+.showcase-tile-6 .showcase-media {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: black;
+}
+.showcase-tile-5 .showcase-media video,
+.showcase-tile-6 .showcase-media video { object-fit: cover; }
+.showcase-tile-5 .showcase-info,
+.showcase-tile-6 .showcase-info { flex-wrap: wrap; }
+.showcase-tile-5 .showcase-info p,
+.showcase-tile-6 .showcase-info p { white-space: normal; }
+@media (max-width: 900px) {
+  .showcase-grid > .showcase-tile-5,
+  .showcase-grid > .showcase-tile-6 { grid-column: span 6; }
+}
+@media (max-width: 600px) {
+  .showcase-grid > .showcase-tile-5,
+  .showcase-grid > .showcase-tile-6 { grid-column: 1 / -1; }
+}
 .dubbing-equation {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.45fr);
