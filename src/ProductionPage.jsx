@@ -163,9 +163,9 @@ function SceneStudy() {
           </figcaption>
         </figure>
         <div className="script-note">
-          <span className="studio-label">Script excerpt</span>
+          <span className="studio-label">Script Expert</span>
           <blockquote>
-            “A lone traveller crosses the salt flats. At the edge of the light, a gate breaks the
+            “Alone traveller crosses the salt flats. At the edge of the light, a gate breaks the
             horizon.”
           </blockquote>
         </div>

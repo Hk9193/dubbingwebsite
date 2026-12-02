@@ -28,7 +28,7 @@
   grid-auto-rows: 1fr;
   gap: clamp(16px, 2vw, 32px);
 }
-.leader-card { overflow: hidden; border: 1px solid #282828; border-radius: 18px; background: #111; }
+.leader-card { overflow: hidden; border: 1px solid #282828;  background: #111; }
 .leader-featured {
   display: grid;
   grid-template-columns: 46% 1fr;
