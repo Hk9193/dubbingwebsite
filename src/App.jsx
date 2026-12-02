@@ -112,9 +112,9 @@ const dubbingStages = [
   { badge: "01 • ORIGINAL (SPANISH)", title: "Original Performance (Spanish)", src: originalScene, poster: originalPoster,
     caption: "Unaltered Spanish scene with original facial expressions, pacing, and natural lip movement." },
   { badge: "02 • HUMAN VOICE (ENGLISH)", title: "Human Voice Dubbing (English)", src: englishVoice, poster: voiceWave, audio: true,
-    caption: "Studio-recorded English voice performance matching emotional tone, cadence, and intent—before visual sync." },
+    caption: "Studio recorded English voice performance matching emotional tone, cadence, and intent before visual sync." },
   { badge: "03 • AI LIP SYNC (ENGLISH)", title: "AI Lip-Synced Master (English)", src: syncedScene, poster: syncedPoster,
-    caption: "Frame-accurate mouth and jaw alignment fused with the English human voice—so every word looks natively spoken." },
+    caption: "Frame accurate mouth and jaw alignment fused with the English human voice so every word looks natively spoken." },
 ];
 
 function DubbingStage({ stage }) {
@@ -326,7 +326,7 @@ export default function App() {
                     Explore what we’re building <ArrowIcon />
                   </a>
                   <div className="hero-stat">
-                    <strong>30+</strong>
+                    <strong>50+</strong>
                     <span>
                       Languages
                       <br />
