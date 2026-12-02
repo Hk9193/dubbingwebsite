@@ -29,7 +29,17 @@ const media = import.meta.glob("./assets/dubbing/*.{mp4,webp}", { eager: true, i
 const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
 const dubbingHero = dubbingAsset("hero.webp");
 const showcaseVideos = [
-  { title: "Horror", src: horrorVideo, poster: horrorPoster, language: "English → Hindi → French → German" },
+  {
+    title: "Horror",
+    src: horrorVideo,
+    poster: horrorPoster,
+    language: "English → French → German",
+    segments: [
+      { label: "English", start: 0.0, end: 17.5 },
+      { label: "French", start: 17.5, end: 35.0 },
+      { label: "German", start: 35.0, end: 52.73 },
+    ],
+  },
   {
     title: "3D Animated",
     src: dubbingAsset("brand-story.mp4"),
@@ -43,9 +53,46 @@ const showcaseVideos = [
       { label: "Vietnamese", start: 31.4, end: 39.23 },
     ],
   },
-  { title: "Inverted Angle ", src: loneStarVideo, poster: loneStarPoster, language: "English → French" },
-  { title: "Continuous Monologue", src: strangerVideo, poster: strangerPoster, language: "English → French → Japanese → Korean → Spanish" },
-  { title: "Orbital Glory", src: orbitVideo, poster: orbitPoster, language: "English • Hindi • Bengali • Spanish • French • Arabic • Indonesian • Mandarin • Portuguese • Russian" },
+  {
+    title: "Inverted Angle ",
+    src: loneStarVideo,
+    poster: loneStarPoster,
+    language: "English → French",
+    segments: [
+      { label: "English", start: 0.0, end: 9.3 },
+      { label: "French", start: 9.3, end: 18.6 },
+    ],
+  },
+  {
+    title: "Continuous Monologue",
+    src: strangerVideo,
+    poster: strangerPoster,
+    language: "English → Japanese → Korean → Spanish",
+    segments: [
+      { label: "English", start: 0.0, end: 7.8 },
+      { label: "Japanese", start: 7.8, end: 15.7 },
+      { label: "Korean", start: 15.7, end: 23.6 },
+      { label: "Spanish", start: 23.6, end: 32.73 },
+    ],
+  },
+  {
+    title: "Orbital Glory",
+    src: orbitVideo,
+    poster: orbitPoster,
+    language: "English • Hindi • Bengali • Spanish • French • Arabic • Indonesian • Mandarin • Portuguese • Russian",
+    segments: [
+      { label: "English", start: 0.0, end: 7.3 },
+      { label: "Hindi", start: 7.3, end: 13.8 },
+      { label: "Bengali", start: 13.8, end: 21.2 },
+      { label: "Spanish", start: 21.2, end: 29.5 },
+      { label: "French", start: 29.5, end: 35.3 },
+      { label: "Arabic", start: 35.3, end: 43.2 },
+      { label: "Indonesian", start: 43.2, end: 51.2 },
+      { label: "Mandarin", start: 51.2, end: 57.2 },
+      { label: "Portuguese", start: 57.2, end: 65.2 },
+      { label: "Russian", start: 65.2, end: 73.2 },
+    ],
+  },
 ];
 function ArrowIcon() {
   return (
