@@ -423,6 +423,9 @@ export default function App() {
                     <VideoTile key={`${video.title}-${video.language}`} index={index} {...video} />
                   ))}
                 </div>
+                <h2 className="dubbing-equation-heading">
+                  Real Human Voice Sync with <em>lip-sync.</em>
+                </h2>
                 <section className="dubbing-equation" aria-label="Dubbing workflow comparison">
                   <DubbingStage stage={dubbingStages[0]} />
                   <span className="stage-operator" aria-hidden="true">+</span>
@@ -461,6 +464,7 @@ export default function App() {
           </>
         )}
       </main>
+      {page === DUBBING && <div className="studio-width dubbing-footer-divider" aria-hidden="true" />}
       <SiteFooter page={page} />
     </>
   );
