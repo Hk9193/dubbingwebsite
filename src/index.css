@@ -677,22 +677,10 @@ em {
 .showcase-tile-4 .showcase-media {
   aspect-ratio: 16 / 8.5;
 }
-.showcase-media::after {
-  content: "";
-  @apply absolute;
-  @apply inset-0;
-  border: 1px solid transparent;
-  transition: border-color 0.35s;
-  @apply pointer-events-none;
-}
 .showcase-media video {
   @apply w-full;
   @apply h-full;
   @apply object-cover;
-  filter: saturate(0.4) contrast(1.15) brightness(0.72);
-  transition:
-    filter 0.4s,
-    transform 0.7s;
 }
 .showcase-tile:nth-child(2n) .showcase-media video {
   object-position: 68% center;
@@ -711,19 +699,17 @@ em {
   padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
-  background: rgba(3, 3, 3, 0.35);
-  backdrop-filter: blur(8px);
+  background: transparent;
   transform: translate(-50%, -50%);
   @apply cursor-pointer;
   transition:
-    background 0.3s,
     border-color 0.3s,
     transform 0.3s;
 }
 .showcase-play:hover {
   border-color: var(--orange);
-  background: var(--orange);
-  transform: translate(-50%, -50%) scale(1.06);
+  background: transparent;
+  transform: translate(-50%, -50%);
 }
 .showcase-play svg {
   width: 22px;
@@ -1177,7 +1163,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .showcase-tile-4 .showcase-media { aspect-ratio: 16/10; }
 .showcase-info { flex-wrap: wrap; gap: 8px 16px; @apply items-baseline; }
 .showcase-info p { line-height: 1.5; }
-.showcase-media:has(video[controls]) video { filter: none; transform: none; object-fit: contain; }
 .cta-section { min-height: 0; padding: 110px var(--gutter) 130px; }
 .cta-line { margin: -110px auto 70px; }
 .cta-section h2 { max-width: 1020px; }

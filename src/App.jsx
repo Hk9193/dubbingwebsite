@@ -180,9 +180,6 @@ function VideoTile({ index, title, language, segments, src = demoVideo, poster =
           <source src={src} type="video/mp4" />
         </video>
         {!playing && (
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-black/20" />
-        )}
-        {!playing && (
           <button
             className="showcase-play"
             type="button"
