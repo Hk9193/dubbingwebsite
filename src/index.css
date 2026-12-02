@@ -1280,7 +1280,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   gap: clamp(8px, 1vw, 18px);
   margin-block: clamp(40px, 6vw, 88px);
 }
-.dubbing-stage { min-width: 0; padding: clamp(12px, 1.25vw, 22px); background: #111; border: 1px solid #34312e; border-radius: 14px; }
+.dubbing-stage { min-width: 0; padding: clamp(12px, 1.25vw, 22px); background: #111; border: 1px solid #34312e; border-radius: 0px; }
 .dubbing-stage:last-child { border-color: #9c593e; box-shadow: 0 0 27px #ff916813; }
 .stage-badge { color: #ddd7cf; font: 500 11px/1.5 "DM Mono", monospace; letter-spacing: .08em; margin-bottom: 12px; }
 .stage-frame { position: relative; aspect-ratio: 16/9; overflow: hidden; display: grid; align-items: center; background: #080808; border-radius: 8px; }
