@@ -1364,7 +1364,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .paper-section h2 em {
   color: var(--paper-accent);
 }
-.cta-section .button-primary { color: #1c1812; }
+.cta-section .button-primary { color: #ffffff; }
 .paper-section h2 { text-wrap: balance; }
 @media (min-width: 800px) {
   .paper-section { min-block-size: clamp(710px, 48vw + 142px, 892px); }
