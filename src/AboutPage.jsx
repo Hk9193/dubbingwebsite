@@ -90,7 +90,7 @@ export default function AboutPage() {
         <div className="studio-locations-intro">
           <div>
             <p className="eyebrow">AROUND THE WORLD</p>
-            <h2 id="studio-locations-title">One studio. <em>Three cities.</em></h2>
+            <h2 id="studio-locations-title">One studio. <em>3 Countries.</em></h2>
           </div>
           <p>Digikore started in Pune in 2000. Today, our teams in India, Canada, and the US work together across visual effects, AI production, and localization.</p>
         </div>

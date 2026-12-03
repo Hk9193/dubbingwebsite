@@ -6,7 +6,7 @@
 .home-headline { max-width:560px; }
 .home-primary { margin-top:28px; }
 .home-section-heading { margin-bottom:36px; }
-.home-section-heading .studio-label { color:#6b4b36; }
+.home-section-heading .studio-label { color:#a23b19; }
 .home-section-heading h2 { font-size:var(--section-title-size); line-height:1.11; font-weight:300; letter-spacing:-.06em; margin:12px 0 0; }
 .home-paths { display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, 1fr); gap:clamp(24px,3.5vw,64px); }
 .home-paths article { min-width:0; }

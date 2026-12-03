@@ -23,7 +23,7 @@ export default function HomePage() {
     <section id="services" className="paper-section home-services">
       <div className="studio-width">
         <div className="home-section-heading"><p className="studio-label">Our services</p>
-          <h2>Where does your story begin?</h2></div>
+          <h2>Where does your <em>story begin?</em></h2></div>
         <div className="home-paths">
           <article><a href={DUBBING}><div className="home-poster voice-poster"><img src={face} alt="Digital facial contours used to illustrate lip sync." loading="lazy" /></div>
             <div className="home-card-copy"><h3>Lip Sync Dubbing &amp; Localization</h3><Direction diagonal /></div>
