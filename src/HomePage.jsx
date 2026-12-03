@@ -2,7 +2,6 @@ import { Direction } from "./SiteChrome";
 import { HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import threshold from "./assets/production/threshold.webp";
 import face from "./assets/ai-face-hero.png";
-import desertHero from "./assets/studio/desert-hero.mp4";
 import desertHeroPoster from "./assets/studio/desert-hero-poster.webp";
 import "./home.css";
 
@@ -10,7 +9,7 @@ export default function HomePage() {
   return <div className="studio-home">
     <section className="home-opening page-hero" aria-labelledby="home-title">
       <video className="home-backdrop home-intro-video" autoPlay loop muted playsInline preload="auto" poster={desertHeroPoster} aria-hidden="true">
-        <source src={desertHero} type="video/mp4" />
+        <source src="https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/desert-hero.mp4" type="video/mp4" />
       </video>
       <div className="studio-width home-opening-inner">
         <div className="home-headline hero-stack">

@@ -3,21 +3,16 @@ import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import heroFace from "./assets/ai-face-hero.png";
 import { SiteHeader, SiteFooter, ConsultationCta } from "./SiteChrome";
-import horrorVideo from "./assets/dubbing/films/horror.MOV";
+import dubbingHero from "./assets/dubbing/hero.webp";
+import brandStoryPoster from "./assets/dubbing/brand-story.webp";
 import horrorPoster from "./assets/dubbing/films/horror.webp";
-import loneStarVideo from "./assets/dubbing/films/lone-star.MOV";
 import loneStarPoster from "./assets/dubbing/films/lone-star.webp";
-import strangerVideo from "./assets/dubbing/films/stranger.MOV";
 import strangerPoster from "./assets/dubbing/films/stranger.webp";
-import orbitVideo from "./assets/dubbing/films/orbit.MOV";
 import orbitPoster from "./assets/dubbing/films/orbit.webp";
-import originalScene from "./assets/dubbing/films/narcos-original.mp4";
 import originalPoster from "./assets/dubbing/films/narcos-original.webp";
 import englishVoice from "./assets/dubbing/films/narcos-voice.mp3";
 import voiceWave from "./assets/dubbing/films/narcos-wave.webp";
-import syncedScene from "./assets/dubbing/films/narcos-master.mp4";
 import syncedPoster from "./assets/dubbing/films/narcos-master.webp";
-import demoVideo from "./assets/digikore-showcase.mp4";
 import lineFaceWatermark from "./assets/line-face-watermark.png";
 import localizationLineArt from "./assets/localization-line-art.jpg";
 import AboutPage from "./AboutPage";
@@ -25,13 +20,11 @@ import ClientMarquee from "./ClientMarquee";
 import HomePage from "./HomePage";
 import ProductionPage from "./ProductionPage";
 import { ABOUT, HOME, DUBBING, PRODUCTION } from "./siteLinks";
-const media = import.meta.glob("./assets/dubbing/*.{mp4,webp}", { eager: true, import: "default", query: "?url" });
-const dubbingAsset = (name) => media[`./assets/dubbing/${name}`];
-const dubbingHero = dubbingAsset("hero.webp");
+const demoVideo = "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/digikore-showcase.mp4";
 const showcaseVideos = [
   {
     title: "Horror",
-    src: horrorVideo,
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/horror.mp4",
     poster: horrorPoster,
     language: "English → French → German",
     segments: [
@@ -42,8 +35,8 @@ const showcaseVideos = [
   },
   {
     title: "3D Animated",
-    src: dubbingAsset("brand-story.mp4"),
-    poster: dubbingAsset("brand-story.webp"),
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/brand-story.mp4",
+    poster: brandStoryPoster,
     language: "English → French → Japanese → Korean → Vietnamese",
     segments: [
       { label: "English", start: 0.0, end: 7.8 },
@@ -55,7 +48,7 @@ const showcaseVideos = [
   },
   {
     title: "Inverted Angle ",
-    src: loneStarVideo,
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/lone-star.mp4",
     poster: loneStarPoster,
     language: "English → French",
     segments: [
@@ -65,7 +58,7 @@ const showcaseVideos = [
   },
   {
     title: "Continuous Monologue",
-    src: strangerVideo,
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/stranger.mp4",
     poster: strangerPoster,
     language: "English → Japanese → Korean → Spanish",
     segments: [
@@ -77,7 +70,7 @@ const showcaseVideos = [
   },
   {
     title: "Orbital Glory",
-    src: orbitVideo,
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/orbit.mp4",
     poster: orbitPoster,
     language: "English • Hindi • Bengali • Spanish • French • Arabic • Indonesian • Mandarin • Portuguese • Russian",
     segments: [
@@ -95,7 +88,7 @@ const showcaseVideos = [
   },
   {
     title: "OTT Show",
-    src: dubbingAsset("ott.mp4"),
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/ott.mp4",
     poster: null,
     language: "Hindi • Telugu • Tamil • Malayalam • Kannada",
     segments: [
@@ -216,11 +209,11 @@ function VideoTile({ index, title, language, segments, src = demoVideo, poster =
   );
 }
 const dubbingStages = [
-  { badge: "01 • ORIGINAL (SPANISH)", title: "Original Performance (Spanish)", src: originalScene, poster: originalPoster,
+  { badge: "01 • ORIGINAL (SPANISH)", title: "Original Performance (Spanish)", src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/narcos-original.mp4", poster: originalPoster,
     caption: "Unaltered Spanish scene with original facial expressions, pacing, and natural lip movement." },
   { badge: "02 • HUMAN VOICE (ENGLISH)", title: "Human Voice Dubbing (English)", src: englishVoice, poster: voiceWave, audio: true,
     caption: "Studio recorded English voice performance matching emotional tone, cadence, and intent before visual sync." },
-  { badge: "03 • AI LIP SYNC (ENGLISH)", title: "AI Lip-Synced Master (English)", src: syncedScene, poster: syncedPoster,
+  { badge: "03 • AI LIP SYNC (ENGLISH)", title: "AI Lip-Synced Master (English)", src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/narcos-master.mp4", poster: syncedPoster,
     caption: "Frame accurate mouth and jaw alignment fused with the English human voice so every word looks natively spoken." },
 ];
 

@@ -25,9 +25,7 @@ function Encode([string[]]$Options) {
 try {
   Encode @('-i',(Join-Path $Source $hero),'-frames:v','1','-quality','90',(Join-Path $stage 'hero.webp'))
   foreach ($id in $clips.Keys) {
-    $video = Join-Path $stage "$id.mp4"
-    Encode @('-i',(Join-Path $Source $clips[$id]),'-map','0:v:0','-map','0:a:0?','-vf',"scale=w='min(1280,iw)':h=-2,setsar=1",'-c:v','libx264','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',$video)
-    Encode @('-i',$video,'-vf','thumbnail=30,scale=640:-2','-frames:v','1',(Join-Path $stage "$id.webp"))
+    Encode @('-i',(Join-Path $Source $clips[$id]),'-vf','thumbnail=30,scale=640:-2','-frames:v','1',(Join-Path $stage "$id.webp"))
   }
   New-Item -ItemType Directory -Force -Path $dest | Out-Null
   Copy-Item -Path (Join-Path $stage '*') -Destination $dest -Force
