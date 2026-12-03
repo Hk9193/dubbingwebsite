@@ -1267,24 +1267,32 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   .feature-film-sound { right: auto; left: var(--page-edge); }
 }
 
-.showcase-grid > .showcase-tile-5 { grid-column: span 8; }
-.showcase-grid > .showcase-tile-6 { grid-column: span 4; }
-.showcase-tile-5 .showcase-media,
-.showcase-tile-6 .showcase-media {
+.showcase-featured-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 26px;
+}
+.showcase-video-stack {
+  display: grid;
+  gap: 24px;
+}
+.showcase-featured-row .showcase-tile { grid-column: auto; }
+.showcase-featured-row .showcase-media {
   aspect-ratio: 16 / 9;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 0;
   background: black;
 }
-.showcase-tile-5 .showcase-media video,
-.showcase-tile-6 .showcase-media video { object-fit: cover; }
-.showcase-tile-5 .showcase-info,
-.showcase-tile-6 .showcase-info { flex-wrap: wrap; }
-.showcase-tile-5 .showcase-info p,
-.showcase-tile-6 .showcase-info p { white-space: normal; }
+.showcase-featured-row .showcase-media video { display: block; object-fit: contain; }
+@media (min-width: 1025px) {
+  .showcase-featured-row > .showcase-tile { display: flex; flex-direction: column; }
+  .showcase-featured-row > .showcase-tile > .showcase-media { flex: 1; aspect-ratio: auto; }
+}
+@media (max-width: 1024px) {
+  .showcase-featured-row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
 @media (max-width: 900px) {
-  .showcase-grid > .showcase-tile-5,
-  .showcase-grid > .showcase-tile-6 { grid-column: auto; }
   .showcase-grid .showcase-media video { object-fit: contain; object-position: center; }
   .showcase-info { align-items: flex-start; flex-direction: column; }
   .showcase-language-buttons { justify-content: flex-start; }
@@ -1319,7 +1327,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   .dubbing-equation { grid-template-columns: minmax(0,1fr); justify-items: center; }
   .dubbing-stage { width: min(100%, 520px); }
   .dubbing-stage:last-child { width: min(100%, 660px); }
-  .showcase-tile-5 .showcase-media { aspect-ratio: 16/9; }
 }
 
 .paper-section {
