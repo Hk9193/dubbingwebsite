@@ -31,7 +31,7 @@ export function SiteHeader({ page }) {
     setMenuOpen(false);
   }
   useEffect(() => {
-    const media = window.matchMedia("(max-width: 1020px)");
+    const media = window.matchMedia("(max-width: 1080px)");
     media.addEventListener("change", closeMenus);
     window.addEventListener("hashchange", closeMenus);
     return () => {

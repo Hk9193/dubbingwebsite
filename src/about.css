@@ -20,8 +20,8 @@
   font-size: clamp(16px, 1.24vw, 19px);
   line-height: 1.65;
 }
-.about-team { padding:clamp(58px,7vw,108px) 0; color:var(--ivory); background:var(--ink); }
-.about-team h2 { margin:0 0 34px; font-size:clamp(44px,5.2vw,84px); font-weight:300; line-height:1.1; letter-spacing:-.06em; }
+.about-team { padding-block:var(--section-space); color:var(--ivory); background:var(--ink); }
+.about-team h2 { margin:0 0 34px; font-size:var(--section-title-size); font-weight:300; line-height:1.1; letter-spacing:-.06em; }
 .team-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -31,7 +31,7 @@
 .leader-card { overflow: hidden; border: 1px solid #282828;  background: #111; }
 .leader-featured {
   display: grid;
-  grid-template-columns: 46% 1fr;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   align-items: center;
   margin-bottom: clamp(24px, 3vw, 44px);
   background: #0a0a0a;
@@ -48,7 +48,8 @@
 .team-bio { margin: 14px 0 0; color: #c4c1bb; font-size: 15px; line-height: 1.65; }
 @media (max-width: 1000px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
-  .team-grid, .leader-featured { grid-template-columns: 1fr; }
+  .team-grid, .leader-featured { grid-template-columns: minmax(0, 1fr); }
+  .team-grid { grid-auto-rows: auto; }
   .leader-featured .leader-portrait { aspect-ratio: 4 / 3; }
 }
 

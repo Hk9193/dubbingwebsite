@@ -1,4 +1,3 @@
-import { useState } from "react";
 import lionsgate from "./assets/partners/lionsgate.avif";
 import cbs from "./assets/partners/cbs-films.avif";
 import disney from "./assets/partners/disney.avif";
@@ -18,11 +17,10 @@ const clients = [
 ];
 
 export default function ClientMarquee() {
-  const [paused, setPaused] = useState(false);
   return (
     <section className="client-marquee" aria-label="Studio clients">
-      <div className="client-window" tabIndex={0} role="group" aria-label="Client logos">
-        <div className="client-track" data-paused={paused}>
+      <div className="client-window" role="group" aria-label="Client logos">
+        <div className="client-track">
           {[false, true].map(duplicate => (
             <ul className="client-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
               {clients.map(([name, src]) => (
@@ -32,10 +30,6 @@ export default function ClientMarquee() {
           ))}
         </div>
       </div>
-      {/* <button className="client-toggle" type="button" onClick={() => setPaused(!paused)}
-        aria-label={paused ? "Play client logo animation" : "Pause client logo animation"}>
-        <span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span>
-      </button> */}
     </section>
   );
 }
