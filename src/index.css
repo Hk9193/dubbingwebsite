@@ -823,6 +823,7 @@ em {
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0.45;
   pointer-events: none;
   mask-image: linear-gradient(to bottom, transparent, #000 18% 82%, transparent);
 }
