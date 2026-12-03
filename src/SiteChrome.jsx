@@ -1,4 +1,3 @@
-import ConsultationNetwork from "./ConsultationNetwork";
 import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import tpnGoldStar from "./assets/partners/tpn-gold-star.avif";
@@ -100,7 +99,6 @@ export function SiteHeader({ page }) {
 export function ConsultationCta() {
   return (
     <section className="pre-footer-cta" aria-label="Consultation call to action">
-      <ConsultationNetwork />
       <div className="studio-width">
         <p>Ready to bring your next story to global audiences?</p>
         <DialogButton className="button-primary">
