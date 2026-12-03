@@ -545,15 +545,12 @@ export default function App() {
               </div>
             </section>
 
-            <section className="section-spacing cta-section" id="contact">
+            <section className="section-spacing paper-section cta-section" id="contact" aria-labelledby="localization-contact-title">
               <img className="cta-background" src={localizationLineArt} alt="" aria-hidden="true" />
               <div className="studio-width">
-                <div className="cta-line" />
                 <p className="eyebrow">YOUR STORY, EVERYWHERE</p>
-                <h2>
-                  Ready to localize your
-                  <br />
-                  content <em>worldwide?</em>
+                <h2 id="localization-contact-title">
+                  Ready to localize your content <em>worldwide?</em>
                 </h2>
                 <p>
                   Break global distribution barriers with seamless AI dubbing and natural lip-sync
