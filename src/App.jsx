@@ -99,17 +99,6 @@ const showcaseVideos = [
       { label: "Kannada", start: 75.4, end: 94.53 },
     ],
   },
-  {
-    title: "Drama",
-    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/Friends.mp4",
-    poster: null,
-    segments: [
-      { label: "English", start: 0.0, end: 11.0 },
-      { label: "Turkish", start: 11.0, end: 22.1 },
-      { label: "Italian", start: 22.1, end: 33.1 },
-      { label: "Persian", start: 33.1, end: 44.17 },
-    ],
-  },
 ];
 function ArrowIcon() {
   return (

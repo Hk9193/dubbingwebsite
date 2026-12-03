@@ -813,21 +813,9 @@ em {
 }
 .dubbing-footer-divider { border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .pre-footer-cta {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   padding: clamp(88px, 10vw, 150px) 0;
   text-align: center;
-  background: #050505;
-}
-.consultation-network {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.45;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, transparent, #000 18% 82%, transparent);
+  background: #000;
 }
 .pre-footer-cta .studio-width { position: relative; display: grid; justify-items: center; gap: 28px; }
 .pre-footer-cta p {
