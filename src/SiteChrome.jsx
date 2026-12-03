@@ -96,137 +96,31 @@ export function SiteHeader({ page }) {
     </header>
   );
 }
-function NeuralWebCanvas() {
-  const canvas = useRef(null);
-  useEffect(() => {
-    const element = canvas.current;
-    const section = element?.parentElement;
-    if (!element || !section) return undefined;
-    const context = element.getContext("2d");
-    if (!context) return undefined;
-    const pointer = { active: false, clientX: 0, clientY: 0 };
-    let nodes = [];
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-
-    function createNodes() {
-      const count = Math.round(Math.max(30, Math.min(58, (width * height) / 24000)));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.055,
-        vy: (Math.random() - 0.5) * 0.04,
-        radius: 1.2 + Math.random() * 1,
-        orange: Math.random() < 0.24,
-      }));
-    }
-
-    function resize() {
-      const bounds = section.getBoundingClientRect();
-      width = Math.max(1, bounds.width);
-      height = Math.max(1, bounds.height);
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      element.width = Math.round(width * ratio);
-      element.height = Math.round(height * ratio);
-      element.style.width = `${width}px`;
-      element.style.height = `${height}px`;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      createNodes();
-    }
-
-    function updatePointer(event) {
-      pointer.active = true;
-      pointer.clientX = event.clientX;
-      pointer.clientY = event.clientY;
-    }
-    function clearPointer() {
-      pointer.active = false;
-    }
-
-    function draw() {
-      context.clearRect(0, 0, width, height);
-      for (const node of nodes) {
-        node.x += node.vx;
-        node.y += node.vy;
-        if (node.x < -24 || node.x > width + 24) node.vx *= -1;
-        if (node.y < -24 || node.y > height + 24) node.vy *= -1;
-      }
-
-      const connectionDistance = Math.min(168, Math.max(118, width * 0.13));
-      context.lineWidth = 0.7;
-      for (let index = 0; index < nodes.length; index += 1) {
-        for (let otherIndex = index + 1; otherIndex < nodes.length; otherIndex += 1) {
-          const first = nodes[index];
-          const second = nodes[otherIndex];
-          const distance = Math.hypot(first.x - second.x, first.y - second.y);
-          if (distance > connectionDistance) continue;
-          const alpha = (1 - distance / connectionDistance) * 0.11;
-          context.strokeStyle = (first.orange || second.orange)
-            ? `rgba(255, 145, 104, ${alpha})`
-            : `rgba(255, 255, 255, ${alpha})`;
-          context.beginPath();
-          context.moveTo(first.x, first.y);
-          context.lineTo(second.x, second.y);
-          context.stroke();
-        }
-      }
-
-      if (pointer.active) {
-        const bounds = section.getBoundingClientRect();
-        const cursorX = pointer.clientX - bounds.left;
-        const cursorY = pointer.clientY - bounds.top;
-        const cursorDistance = 176;
-        for (const node of nodes) {
-          const distance = Math.hypot(node.x - cursorX, node.y - cursorY);
-          if (distance > cursorDistance) continue;
-          const alpha = (1 - distance / cursorDistance) * 0.28;
-          context.strokeStyle = `rgba(255, 85, 26, ${alpha})`;
-          context.beginPath();
-          context.moveTo(node.x, node.y);
-          context.lineTo(cursorX, cursorY);
-          context.stroke();
-        }
-      }
-
-      for (const node of nodes) {
-        context.fillStyle = node.orange ? "#ff6b35" : "#ff9168";
-        context.shadowColor = "rgba(255, 107, 53, 0.34)";
-        context.shadowBlur = 8;
-        context.beginPath();
-        context.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        context.fill();
-      }
-      context.shadowBlur = 0;
-      frame = window.requestAnimationFrame(draw);
-    }
-
-    const observer = new ResizeObserver(resize);
-    observer.observe(section);
-    section.addEventListener("pointermove", updatePointer);
-    section.addEventListener("pointerleave", clearPointer);
-    resize();
-    frame = window.requestAnimationFrame(draw);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      observer.disconnect();
-      section.removeEventListener("pointermove", updatePointer);
-      section.removeEventListener("pointerleave", clearPointer);
-    };
-  }, []);
-  return <canvas ref={canvas} className="pre-footer-neural-web" aria-hidden="true" />;
-}
 export function ConsultationCta() {
   return (
-    <section className="pre-footer-cta" aria-label="Consultation call to action">
-      <NeuralWebCanvas />
-      <div className="studio-width">
-        <p>Ready to bring your next story to global audiences?</p>
-        <DialogButton className="button-primary">
-          BOOK A CONSULTATION <Direction />
-        </DialogButton>
-      </div>
-    </section>
+    <section
+  className="pre-footer-cta relative overflow-hidden bg-black"
+  aria-label="Consultation call to action"
+>
+  {/* Subtle Grid Background with Radial Edge Fade */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_65%_65%_at_50%_50%,#000_40%,transparent_100%)]"
+  />
+
+  {/* Soft Warm-Orange Center Glow */}
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,85,26,0.14)_0%,transparent_60%)]"
+  />
+
+  <div className="studio-width relative z-10">
+    <p>Ready to bring your next story to global audiences?</p>
+    <DialogButton className="button-primary">
+      BOOK A CONSULTATION <Direction />
+    </DialogButton>
+  </div>
+</section>
   );
 }
 function DubbingFooterArt() {
