@@ -99,6 +99,17 @@ const showcaseVideos = [
       { label: "Kannada", start: 75.4, end: 94.53 },
     ],
   },
+  {
+    title: "Sitcom Dialogue",
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/Friends.mp4",
+    poster: null,
+    segments: [
+      { label: "English", start: 0.0, end: 11.0 },
+      { label: "Turkish", start: 11.0, end: 22.1 },
+      { label: "Italian", start: 22.1, end: 33.1 },
+      { label: "Persian", start: 33.1, end: 44.17 },
+    ],
+  },
 ];
 function ArrowIcon() {
   return (
@@ -144,7 +155,7 @@ function VideoTile({ index, title, language, segments, src = demoVideo, poster =
     const video = event.currentTarget;
     if (video.currentTime >= activeSegment.end - 0.05) {
       video.pause();
-      video.currentTime = activeSegment.end;
+      if (video.currentTime !== activeSegment.end) video.currentTime = activeSegment.end;
     }
   };
   return (
@@ -513,9 +524,17 @@ export default function App() {
                   </p>
                 </div>
                 <div className="showcase-grid">
-                  {showcaseVideos.map((video, index) => (
+                  {showcaseVideos.slice(0, 4).map((video, index) => (
                     <VideoTile key={`${video.title}-${video.language}`} index={index} {...video} />
                   ))}
+                  <div className="showcase-featured-row">
+                    <VideoTile index={4} {...showcaseVideos[4]} />
+                    <div className="showcase-video-stack">
+                      {showcaseVideos.slice(5).map((video, index) => (
+                        <VideoTile key={video.title} index={index + 5} {...video} />
+                      ))}
+                    </div>
+                  </div>
                 </div>
                 <h2 className="dubbing-equation-heading">
                   Experience Natural Human Voice Acting with
