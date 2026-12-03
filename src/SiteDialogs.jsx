@@ -23,8 +23,10 @@ export function SiteDialogs({ children }) {
     setKind(null);
     const button = trigger.current;
     trigger.current = null;
-    if (button?.getClientRects().length) button.focus();
-    else button?.closest(".studio-header")?.querySelector(".studio-menu-toggle")?.focus();
+    const focusTarget = button?.getClientRects().length
+      ? button
+      : button?.closest(".studio-header")?.querySelector(".studio-menu-toggle");
+    focusTarget?.focus({ preventScroll: true });
   }
 
   useEffect(() => {

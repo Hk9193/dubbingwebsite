@@ -67,7 +67,7 @@
 .credits-accreditation { align-self: center; }
 .credits-accreditation img { height: 54px; max-width: 100%; width: auto; object-fit: contain; }
 .credits-grid h3 { margin-bottom: 9px; color: #bcb9b0; }
-.credits-grid .studio-wordmark { width: 158px; margin-top: -13px; }
+.credits-grid .studio-wordmark { width: min(158px, 100%); margin-top: -13px; }
 .credits-grid a:not(.studio-wordmark), .credits-grid address { font-size: 14px; line-height: 1.65; font-style: normal; }
 .credits-grid a:hover, .credits-colophon a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .credits-colophon { border-top: 1px solid #ffffff26; @apply flex justify-between; gap: 24px; padding: 24px 0 30px; font-size: 12px; line-height: 1.6; flex-wrap: wrap; }
@@ -84,14 +84,14 @@
     top: 100%;
     inset-inline-end: 0;
     width: min(100%, 26rem);
-    max-height: calc(100dvh - var(--header-height) - 12px);
+    max-height: calc(100dvh - var(--header-height) - max(12px, env(safe-area-inset-bottom)));
     padding: 12px clamp(12px, 3vw, 20px) 20px;
     overflow-y: auto;
     overscroll-behavior: contain;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    background: rgba(7, 9, 16, 0.96);
+    background: #070910;
     border: 1px solid rgba(255,255,255,.12);
   }
   .studio-nav.is-open { @apply flex; }

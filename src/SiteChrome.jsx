@@ -76,7 +76,7 @@ export function SiteHeader({ page }) {
           aria-expanded={menuOpen}
           aria-controls="studio-navigation"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen(open => !open)}
         >
           <span />
           <span />

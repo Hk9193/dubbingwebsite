@@ -13,6 +13,7 @@ export default function ConsultationNetwork() {
     const pointer = { x: 0, y: 0, active: false };
     let width = 0;
     let height = 0;
+    let scale = 1;
     let nodes = [];
     let links = [];
     let frame = 0;
@@ -31,8 +32,8 @@ export default function ConsultationNetwork() {
           ? Math.max(0, 1 - distance / radius) ** 2
           : 0;
         const angle = Math.atan2(dy, dx) + 0.48;
-        const x = node.x + Math.cos(angle) * influence * 51;
-        const y = node.y + Math.sin(angle) * influence * 51;
+        const x = node.x + Math.cos(angle) * influence * 51 * scale;
+        const y = node.y + Math.sin(angle) * influence * 51 * scale;
         node.drawX += (x - node.drawX) * 0.19;
         node.drawY += (y - node.drawY) * 0.19;
         node.light += (influence - node.light) * 0.18;
@@ -56,7 +57,7 @@ export default function ConsultationNetwork() {
 
       for (const node of nodes) {
         context.beginPath();
-        context.arc(node.drawX, node.drawY, node.size + node.light * 2.6, 0, Math.PI * 2);
+        context.arc(node.drawX, node.drawY, (node.size + node.light * 2.6) * scale, 0, Math.PI * 2);
         context.fillStyle = `rgba(255, 143, 80, ${Math.min(1, node.opacity + node.light * 0.72)})`;
         context.fill();
       }
@@ -73,10 +74,12 @@ export default function ConsultationNetwork() {
       height = surface.clientHeight;
       if (!width || !height) return;
 
+      scale = Math.min(1, 0.68 + width / 3200);
       const density = Math.min(window.devicePixelRatio || 1, 2);
       surface.width = Math.round(width * density);
       surface.height = Math.round(height * density);
       context.setTransform(density, 0, 0, density, 0, 0);
+      context.lineWidth = scale;
 
       const columns = Math.max(5, Math.ceil(width / 86));
       const rows = Math.max(4, Math.ceil(height / 67));
