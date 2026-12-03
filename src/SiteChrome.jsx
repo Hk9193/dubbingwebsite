@@ -1,3 +1,4 @@
+import ConsultationNetwork from "./ConsultationNetwork";
 import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import tpnGoldStar from "./assets/partners/tpn-gold-star.avif";
@@ -98,29 +99,15 @@ export function SiteHeader({ page }) {
 }
 export function ConsultationCta() {
   return (
-    <section
-  className="pre-footer-cta relative overflow-hidden bg-black"
-  aria-label="Consultation call to action"
->
-  {/* Subtle Grid Background with Radial Edge Fade */}
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_65%_65%_at_50%_50%,#000_40%,transparent_100%)]"
-  />
-
-  {/* Soft Warm-Orange Center Glow */}
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,85,26,0.14)_0%,transparent_60%)]"
-  />
-
-  <div className="studio-width relative z-10">
-    <p>Ready to bring your next story to global audiences?</p>
-    <DialogButton className="button-primary">
-      BOOK A CONSULTATION <Direction />
-    </DialogButton>
-  </div>
-</section>
+    <section className="pre-footer-cta" aria-label="Consultation call to action">
+      <ConsultationNetwork />
+      <div className="studio-width">
+        <p>Ready to bring your next story to global audiences?</p>
+        <DialogButton className="button-primary">
+          BOOK A CONSULTATION <Direction />
+        </DialogButton>
+      </div>
+    </section>
   );
 }
 function DubbingFooterArt() {

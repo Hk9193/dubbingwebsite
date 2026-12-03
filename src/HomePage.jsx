@@ -21,7 +21,7 @@ export default function HomePage() {
         </div>
       </div>
     </section>
-    <section id="services" className="section-spacing home-services">
+    <section id="services" className="paper-section home-services">
       <div className="studio-width">
         <div className="home-section-heading"><p className="studio-label">Our services</p>
           <h2>Where does your story begin?</h2></div>

@@ -811,11 +811,22 @@ em {
 }
 .dubbing-footer-divider { border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .pre-footer-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(88px, 10vw, 150px) 0;
   text-align: center;
   background: #050505;
 }
-.pre-footer-cta .studio-width { display: grid; justify-items: center; gap: 28px; }
+.consultation-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 18% 82%, transparent);
+}
+.pre-footer-cta .studio-width { position: relative; display: grid; justify-items: center; gap: 28px; }
 .pre-footer-cta p {
   max-width: 720px;
   margin: 0;
@@ -827,8 +838,6 @@ em {
 
 .cta-section {
   @apply relative;
-  min-height: 780px;
-  padding: 170px 32px 190px;
   @apply overflow-hidden;
   @apply isolate;
   text-align: center;
@@ -1098,10 +1107,6 @@ em {
     gap: 24px;
     margin-top: 55px;
   }
-  .cta-section {
-    padding: 130px 20px;
-  }
-
   .cta-section h2 {
     font-size: 47px;
   }
@@ -1160,7 +1165,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 .showcase-tile-4 .showcase-media { aspect-ratio: 16/10; }
 .showcase-info { flex-wrap: wrap; gap: 8px 16px; @apply items-baseline; }
 .showcase-info p { line-height: 1.5; }
-.cta-section { min-height: 0; padding: 110px var(--gutter) 130px; }
 
 .cta-section h2 { max-width: 1020px; }
 @media (max-width: 900px) {
@@ -1190,7 +1194,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
   .intro-copy h2,.services-heading h2,.examples-head h2 { font-size: clamp(37px,10vw,48px); }
   .showcase-grid > .showcase-tile { grid-column: 1/-1; }
   .showcase-info { flex-direction: row; }
-  .cta-section { padding: 85px 20px 95px; }
 
   .cta-section h2 { font-size: clamp(38px,10vw,52px); }
 }
@@ -1351,6 +1354,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 }
 
 .paper-section {
+  display: grid;
+  align-items: center;
+  padding-block: clamp(64px, 7.5vw, 112px);
   background: var(--paper);
   color: var(--paper-ink);
 }
@@ -1360,7 +1366,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outlin
 }
 .cta-section .button-primary { color: #1c1812; }
 .paper-section h2 { text-wrap: balance; }
-.paper-editorial { padding-block: clamp(60px, 7vw, 108px); }
+@media (min-width: 800px) {
+  .paper-section { min-block-size: clamp(710px, 48vw + 142px, 892px); }
+}
 .paper-editorial h2 {
   margin-top: 16px;
   font-size: clamp(36px, 5vw, 72px);

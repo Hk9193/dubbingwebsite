@@ -545,7 +545,7 @@ export default function App() {
               </div>
             </section>
 
-            <section className="section-spacing paper-section cta-section" id="contact" aria-labelledby="localization-contact-title">
+            <section className="paper-section cta-section" id="contact" aria-labelledby="localization-contact-title">
               <img className="cta-background" src={localizationLineArt} alt="" aria-hidden="true" />
               <div className="studio-width">
                 <p className="eyebrow">YOUR STORY, EVERYWHERE</p>

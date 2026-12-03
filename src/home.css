@@ -5,7 +5,6 @@
 .home-opening-inner { min-height:clamp(660px,92svh,930px); padding-block:clamp(150px,18vh,215px) 28px; display:flex; flex-direction:column; justify-content:space-between; gap:44px; }
 .home-headline { max-width:560px; }
 .home-primary { margin-top:28px; }
-.home-services { padding:clamp(64px,7.5vw,116px) 0; color:var(--paper-ink); background:var(--paper); }
 .home-section-heading { margin-bottom:36px; }
 .home-section-heading .studio-label { color:#6b4b36; }
 .home-section-heading h2 { font-size:clamp(46px,5.2vw,84px); line-height:1.11; font-weight:300; letter-spacing:-.06em; margin:12px 0 0; }
