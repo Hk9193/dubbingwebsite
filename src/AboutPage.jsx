@@ -85,5 +85,21 @@ export default function AboutPage() {
         </div>
       </div>
     </section>
+    <section className="paper-section paper-editorial" aria-labelledby="studio-locations-title">
+      <div className="studio-width">
+        <div className="studio-locations-intro">
+          <div>
+            <p className="eyebrow">AROUND THE WORLD</p>
+            <h2 id="studio-locations-title">One studio. <em>Three cities.</em></h2>
+          </div>
+          <p>Digikore started in Pune in 2000. Today, our teams in India, Canada, and the US work together across visual effects, AI production, and localization.</p>
+        </div>
+        <ul className="studio-locations">
+          <li><h3>Pune</h3><p>India · Where Digikore began</p></li>
+          <li><h3>Montreal</h3><p>Canada</p></li>
+          <li><h3>Los Angeles</h3><p>United States</p></li>
+        </ul>
+      </div>
+    </section>
   </div>;
 }

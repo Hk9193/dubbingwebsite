@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Direction } from "./SiteChrome";
 import { PRODUCTION } from "./siteLinks";
+import adventure from "./assets/production/adventure.webp";
 import threshold from "./assets/production/threshold.webp";
 import board from "./assets/production/threshold-storyboard.webp";
 import "./production.css";
@@ -329,6 +330,37 @@ function MutedIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5l4.5 4V5Zm5 6 4 4m0-4-4 4" /></svg>;
 }
 
+function ProductionProcess() {
+  return (
+    <section className="paper-section paper-editorial" aria-labelledby="production-process-title">
+      <div className="studio-width production-process-layout">
+        <div>
+          <p className="eyebrow">AI PRODUCTION WORKFLOW</p>
+          <h2 id="production-process-title">How a film <em>takes shape.</em></h2>
+          <ol className="production-process-steps">
+            <li>
+              <h3>Plan the story</h3>
+              <p>Work out the story, visual direction, and key shots before production begins.</p>
+            </li>
+            <li>
+              <h3>Build the world</h3>
+              <p>Use AI tools, animation, and visual effects to develop characters, environments, and performances.</p>
+            </li>
+            <li>
+              <h3>Finish the film</h3>
+              <p>Shape the edit and refine the shots until they work together as a sequence.</p>
+            </li>
+          </ol>
+        </div>
+        <figure className="production-process-still">
+          <img src={adventure} alt="A cloaked figure crossing a stone bridge above a waterfall" width="768" height="512" loading="lazy" />
+          <figcaption>CG adventure concept artwork</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 export default function ProductionPage({ category }) {
   const format = formats.find(item => item.id === category);
   const [selected, setSelected] = useState(null);
@@ -416,6 +448,7 @@ export default function ProductionPage({ category }) {
           );})}
         </div>
       </section>
+      <ProductionProcess />
     </div>)}
   </>;
 }
